@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="pageTitle">Calculadora Laboral y Financiera RD v2.3.6 FrancOS 2.1</title>
+  <title id="pageTitle">Calculadora Laboral y Financiera RD v2.3.7 FrancOS 2.1</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230f766e%22/%3E%3Cstop offset=%221%22 stop-color=%22%232dd4bf%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22url%28%23g%29%22/%3E%3Crect x=%2215%22 y=%229%22 width=%2234%22 height=%2246%22 rx=%226%22 fill=%22%230f172a%22/%3E%3Crect x=%2220%22 y=%2214%22 width=%2224%22 height=%2212%22 rx=%223%22 fill=%22%235eead4%22/%3E%3Cg fill=%22%23e2e8f0%22%3E%3Ccircle cx=%2224%22 cy=%2235%22 r=%223%22/%3E%3Ccircle cx=%2232%22 cy=%2235%22 r=%223%22/%3E%3Ccircle cx=%2240%22 cy=%2235%22 r=%223%22/%3E%3Ccircle cx=%2224%22 cy=%2244%22 r=%223%22/%3E%3Ccircle cx=%2232%22 cy=%2244%22 r=%223%22/%3E%3C/g%3E%3Crect x=%2237%22 y=%2241%22 width=%226%22 height=%229%22 rx=%223%22 fill=%22%232dd4bf%22/%3E%3C/svg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Calculadora Laboral y Financiera RD">
   <meta property="og:locale" content="es_DO">
-  <meta property="og:title" content="Calculadora Laboral y Financiera RD v2.3.6">
+  <meta property="og:title" content="Calculadora Laboral y Financiera RD v2.3.7">
   <meta property="og:description" content="Sueldo neto (AFP/ARS/ISR), presupuesto, vacaciones, doble sueldo, horas extras, deudas y feriados de República Dominicana.">
   <meta property="og:url" content="https://simuladorcnc2d.github.io/Calculadora-Laboral-y-Financiera-RD/">
   <meta property="og:image" content="https://simuladorcnc2d.github.io/Calculadora-Laboral-y-Financiera-RD/preview.png">
@@ -24,7 +24,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Calculadora Laboral y Financiera RD con presupuesto, descuentos de ley y gráfico">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Calculadora Laboral y Financiera RD v2.3.6">
+  <meta name="twitter:title" content="Calculadora Laboral y Financiera RD v2.3.7">
   <meta name="twitter:description" content="Sueldo neto, presupuesto, vacaciones, doble sueldo, horas extras, deudas y feriados de República Dominicana.">
   <meta name="twitter:image" content="https://simuladorcnc2d.github.io/Calculadora-Laboral-y-Financiera-RD/preview.png">
   <style>
@@ -284,10 +284,16 @@
       100% { box-shadow:0 0 0 0 transparent, 0 2px 8px var(--shadow); }
     }
     .tool-reset { margin-left:auto; }
+    .h2-row { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
+    .h2-row h2 { margin:0; }
+    .info-btn { background:transparent; border:1px solid var(--border-color); color:var(--text-muted); width:26px; height:26px; border-radius:50%; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; transition:all .15s; }
+    .info-btn .ic { width:16px; height:16px; }
+    .info-btn:hover { color:var(--accent); border-color:var(--accent); }
     /* Otras páginas */
     .other-sites { width:100%; max-width:1200px; box-sizing:border-box; margin:8px auto 26px; padding:0 20px; }
     .other-sites h2 { font-size:16px; margin:0 0 4px; color:var(--text-main); }
     .other-sites > p { margin:0 0 12px; font-size:12.5px; color:var(--text-muted); }
+    .site-card + .site-card { margin-top:12px; }
     .site-card { display:flex; gap:14px; align-items:stretch; background:var(--bg-panel); border:1px solid var(--border-color); border-radius:10px; overflow:hidden; text-decoration:none; color:inherit; max-width:620px; transition:border-color .15s, transform .15s, box-shadow .15s; }
     .site-card:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 6px 16px var(--shadow); }
     .site-thumb { width:200px; flex-shrink:0; background:var(--bg-editor); display:flex; align-items:center; justify-content:center; color:var(--text-muted); }
@@ -396,6 +402,7 @@
       <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 3v17h17"/><rect x="8" y="11" width="3" height="6" rx=".5"/><rect x="13" y="7" width="3" height="10" rx=".5"/><rect x="18" y="13" width="2" height="4" rx=".5"/></symbol>
       <symbol id="ic-file" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h7"/></symbol>
       <symbol id="ic-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.6h4.6"/></symbol>
+      <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
       <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.9l-5.2 2.9 1-5.9L3.5 9.7l5.9-.8z"/></symbol>
     </defs>
   </svg>
@@ -499,7 +506,10 @@
       </div>
 
       <div class="card">
-        <h2 data-t="titleGastos">2. Gastos de los Períodos</h2>
+        <div class="h2-row">
+          <h2 data-t="titleGastos">2. Gastos de los Períodos</h2>
+          <button type="button" class="info-btn" id="btnExpInfo" onclick="abrirModal('expinfo')" aria-label="Info" title="Info"><svg class="ic"><use href="#ic-info"/></svg></button>
+        </div>
         <div class="period-sections" id="expenseSections"></div>
         <div class="gastos-actions">
           <button class="btn-secondary" data-edit onclick="resetExpenses()" data-t="btnResetGastos">Restablecer gastos</button>
@@ -794,11 +804,21 @@
         <em data-t="cncOpen">Abrir simulador →</em>
       </div>
     </a>
+    <a class="site-card" href="https://simuladorcnc2d.github.io/FrancOS-Backup/" target="_blank" rel="noopener">
+      <div class="site-thumb">
+        <img src="https://simuladorcnc2d.github.io/FrancOS-Backup/preview.png" alt="" loading="lazy" width="1200" height="630" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'<svg class=&quot;ic&quot;><use href=&quot;#ic-save&quot;/></svg>'}))">
+      </div>
+      <div class="site-info">
+        <strong data-t="bkName">FrancOS Backup</strong>
+        <span data-t="bkDesc">Respaldo automático de tu USB, tarjeta, teléfono, cámara y carpetas. Gratis y de código abierto.</span>
+        <em data-t="bkOpen">Abrir página →</em>
+      </div>
+    </a>
   </section>
 
   <footer class="app-footer">
     <div class="footer-left">
-      <button type="button" class="version" id="versionTag" onclick="abrirModal('changes')" title="Novedades">v2.3.6</button>
+      <button type="button" class="version" id="versionTag" onclick="abrirModal('changes')" title="Novedades">v2.3.7</button>
       <span class="status-indicator"><span class="status-dot"></span><span id="statusText" data-t="statusText">Sistemas estables</span></span>
       <span>|</span>
       <a onclick="abrirModal('terms')" data-t="footerTerms">Términos</a>
@@ -829,7 +849,7 @@
     // ===================================================================
     //  CALCULADORA LABORAL Y FINANCIERA RD — FrancOS 2.1
     // ===================================================================
-    const VERSION = '2.3.6';
+    const VERSION = '2.3.7';
     const STORAGE_KEY = 'francos_calc_rd_v5';
     const $ = id => document.getElementById(id);
 
@@ -1062,8 +1082,8 @@
       notaHist:'Each month stores your net pay, expenses (excluding savings) and savings taken from the Salary & Budget tab. You can also type or correct amounts directly in the table.'
     });
 
-Object.assign(T.es, { holNoData:y=>'Aún no tenemos la tabla de feriados de ' + y + ' en esta página. Consúltala en el calendario oficial con el botón «Abrir calendario oficial».', otherTitle:'Otras páginas que te podrían interesar', otherSub:'Más herramientas hechas por FrancOS.', cncName:'Simulador de Código G (CNC 2D)', cncDesc:'Simula y visualiza tu código G en 2D: trayectorias, cotas, tiempos de mecanizado y ejecución paso a paso.', cncOpen:'Abrir simulador →', syncAuto:'Auto', syncBack:'Volver a auto', syncTitle:'Usar de nuevo el valor de la calculadora principal', btnResetTools:'Restablecer herramientas', confirmResetTools:'¿Restablecer los campos de todas las herramientas? Tus metas, deudas e historial mensual no se borran.' });
-    Object.assign(T.en, { holNoData:y=>'We do not have the ' + y + ' holiday table on this page yet. See it in the official calendar with the “Open official calendar” button.', otherTitle:'Other pages you might like', otherSub:'More tools made by FrancOS.', cncName:'G-Code Simulator (2D CNC)', cncDesc:'Simulate and visualize your G-code in 2D: toolpaths, dimensions, machining times and step-by-step execution.', cncOpen:'Open simulator →', syncAuto:'Auto', syncBack:'Back to auto', syncTitle:'Use the main calculator value again', btnResetTools:'Reset tools', confirmResetTools:'Reset the fields of all tools? Your goals, debts and monthly history are kept.' });
+Object.assign(T.es, { expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<ul><li>Todo lo que anotas en los gastos de cada período se resta de tu sueldo neto.</li><li>Los renglones cuyo nombre incluye la palabra <strong>«ahorro»</strong> se cuentan como ahorro: «Ahorro», «Ahorro 2», «Ahorro viaje»…</li><li>Puedes añadir todos los que quieras; se suman juntos en el gráfico y en el historial.</li><li>Un renglón con otro nombre (por ejemplo, «Fondo escolar») se cuenta como gasto normal.</li><li>El <strong>restante</strong> es lo que queda después de gastos y ahorro.</li></ul>', holNoData:y=>'Aún no tenemos la tabla de feriados de ' + y + ' en esta página. Consúltala en el calendario oficial con el botón «Abrir calendario oficial».', otherTitle:'Otras páginas que te podrían interesar', otherSub:'Más herramientas hechas por FrancOS.', cncName:'Simulador de Código G (CNC 2D)', cncDesc:'Simula y visualiza tu código G en 2D: trayectorias, cotas, tiempos de mecanizado y ejecución paso a paso.', cncOpen:'Abrir simulador →', bkName:'FrancOS Backup', bkDesc:'Respaldo automático de tu USB, tarjeta, teléfono, cámara y carpetas. Gratis y de código abierto.', bkOpen:'Abrir página →', syncAuto:'Auto', syncBack:'Volver a auto', syncTitle:'Usar de nuevo el valor de la calculadora principal', btnResetTools:'Restablecer herramientas', confirmResetTools:'¿Restablecer los campos de todas las herramientas? Tus metas, deudas e historial mensual no se borran.' });
+    Object.assign(T.en, { expInfoTitle:'How expenses are counted', expInfoBody:'<ul><li>Everything you enter in each period\'s expenses is subtracted from your net salary.</li><li>Lines whose name includes the word <strong>“savings”</strong> are counted as savings: “Savings”, “Savings 2”, “Travel savings”…</li><li>You can add as many as you like; they are added together in the chart and in the history.</li><li>A line with any other name (for example, “School fund”) is counted as a regular expense.</li><li>The <strong>remaining</strong> amount is what is left after expenses and savings.</li></ul>', holNoData:y=>'We do not have the ' + y + ' holiday table on this page yet. See it in the official calendar with the “Open official calendar” button.', otherTitle:'Other pages you might like', otherSub:'More tools made by FrancOS.', cncName:'G-Code Simulator (2D CNC)', cncDesc:'Simulate and visualize your G-code in 2D: toolpaths, dimensions, machining times and step-by-step execution.', cncOpen:'Open simulator →', bkName:'FrancOS Backup', bkDesc:'Automatic backup for your USB drive, card, phone, camera and folders. Free and open source.', bkOpen:'Open page →', syncAuto:'Auto', syncBack:'Back to auto', syncTitle:'Use the main calculator value again', btnResetTools:'Reset tools', confirmResetTools:'Reset the fields of all tools? Your goals, debts and monthly history are kept.' });
     // ===== FERIADOS (fuente: Ministerio de Trabajo / Ley 139-97) =====
     // [fecha efectiva, clave, fecha original si fue trasladado]
     const HOL = {
@@ -2025,6 +2045,8 @@ Object.assign(T.es, { holNoData:y=>'Aún no tenemos la tabla de feriados de ' + 
       else if (tipo === 'about') {
         title = t('modalAboutTitle');
         body = t('modalAbout', VERSION);
+      } else if (tipo === 'expinfo') {
+        title = t('expInfoTitle'); body = t('expInfoBody');
       } else if (tipo === 'changes') {
         title = t('changelogTitle') + ' (v' + VERSION + ')';
         body = T[currentLang].changelog.map(([cat, items]) => '<h3 style="font-size:14px;margin:14px 0 4px;color:var(--accent);">' + cat + '</h3><ul>' + items.map(x => '<li>' + x + '</li>').join('') + '</ul>').join('');
