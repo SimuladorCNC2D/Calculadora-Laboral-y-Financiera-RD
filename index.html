@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="pageTitle">Calculadora Laboral y Financiera RD v2.3.7 FrancOS 2.1</title>
+  <title id="pageTitle">Calculadora Laboral y Financiera RD v2.4.0 FrancOS 2.1</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230f766e%22/%3E%3Cstop offset=%221%22 stop-color=%22%232dd4bf%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22url%28%23g%29%22/%3E%3Crect x=%2215%22 y=%229%22 width=%2234%22 height=%2246%22 rx=%226%22 fill=%22%230f172a%22/%3E%3Crect x=%2220%22 y=%2214%22 width=%2224%22 height=%2212%22 rx=%223%22 fill=%22%235eead4%22/%3E%3Cg fill=%22%23e2e8f0%22%3E%3Ccircle cx=%2224%22 cy=%2235%22 r=%223%22/%3E%3Ccircle cx=%2232%22 cy=%2235%22 r=%223%22/%3E%3Ccircle cx=%2240%22 cy=%2235%22 r=%223%22/%3E%3Ccircle cx=%2224%22 cy=%2244%22 r=%223%22/%3E%3Ccircle cx=%2232%22 cy=%2244%22 r=%223%22/%3E%3C/g%3E%3Crect x=%2237%22 y=%2241%22 width=%226%22 height=%229%22 rx=%223%22 fill=%22%232dd4bf%22/%3E%3C/svg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Calculadora Laboral y Financiera RD">
   <meta property="og:locale" content="es_DO">
-  <meta property="og:title" content="Calculadora Laboral y Financiera RD v2.3.7">
+  <meta property="og:title" content="Calculadora Laboral y Financiera RD v2.4.0">
   <meta property="og:description" content="Sueldo neto (AFP/ARS/ISR), presupuesto, vacaciones, doble sueldo, horas extras, deudas y feriados de República Dominicana.">
   <meta property="og:url" content="https://simuladorcnc2d.github.io/Calculadora-Laboral-y-Financiera-RD/">
   <meta property="og:image" content="https://simuladorcnc2d.github.io/Calculadora-Laboral-y-Financiera-RD/preview.png">
@@ -24,9 +24,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Calculadora Laboral y Financiera RD con presupuesto, descuentos de ley y gráfico">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Calculadora Laboral y Financiera RD v2.3.7">
+  <meta name="twitter:title" content="Calculadora Laboral y Financiera RD v2.4.0">
   <meta name="twitter:description" content="Sueldo neto, presupuesto, vacaciones, doble sueldo, horas extras, deudas y feriados de República Dominicana.">
   <meta name="twitter:image" content="https://simuladorcnc2d.github.io/Calculadora-Laboral-y-Financiera-RD/preview.png">
+  <script>try { var sk = localStorage.getItem("francos_skin"); if (sk && /^(cristal|esmeralda|indigo)$/.test(sk)) document.documentElement.setAttribute("data-skin", sk); } catch (e) {}</script>
   <style>
     /* ===== VARIABLES Y TEMAS ===== */
     :root {
@@ -56,6 +57,45 @@
     * { box-sizing:border-box; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; }
     body { margin:0; padding:20px; background:var(--bg-body); color:var(--text-main); display:flex; flex-direction:column; min-height:100vh; position:relative; transition:background .8s ease, color .3s; }
 
+    /* ===== ESTILOS (data-skin) ===== */
+    [data-skin="esmeralda"] { --accent:#047857; --accent-bright:#10b981; --btn-primary-bg:#047857; --btn-secondary-text:#047857; --btn-secondary-border:#047857; --tab-active-bg:#047857; --status-dot-color:#10b981; }
+    [data-skin="esmeralda"][data-theme="dark"] { --accent:#34d399; --accent-bright:#6ee7b7; --btn-primary-bg:#34d399; --btn-primary-text:#052e1c; --btn-secondary-text:#34d399; --btn-secondary-border:#34d399; --tab-active-bg:#34d399; --tab-active-text:#052e1c; --status-dot-color:#34d399; }
+    [data-skin="indigo"] { --accent:#4f46e5; --accent-bright:#6366f1; --btn-primary-bg:#4f46e5; --btn-secondary-text:#4f46e5; --btn-secondary-border:#4f46e5; --tab-active-bg:#4f46e5; --status-dot-color:#6366f1; }
+    [data-skin="indigo"][data-theme="dark"] { --accent:#a5b4fc; --accent-bright:#c7d2fe; --btn-primary-bg:#818cf8; --btn-primary-text:#0f172a; --btn-secondary-text:#a5b4fc; --btn-secondary-border:#818cf8; --tab-active-bg:#818cf8; --tab-active-text:#0f172a; --status-dot-color:#818cf8; }
+    /* Cristal: paneles translúcidos con desenfoque, degradados y esquinas amplias */
+    [data-skin="cristal"] { --bg-body:#e6f2f1; --bg-panel:rgba(255,255,255,.72); --bg-editor:rgba(255,255,255,.55); --border-color:rgba(15,118,110,.22); --shadow:rgba(15,118,110,.16); --footer-bg:rgba(255,255,255,.78); --input-bg:rgba(255,255,255,.92); --tab-bg:rgba(255,255,255,.62); }
+    [data-skin="cristal"][data-theme="dark"] { --bg-body:#0b1220; --bg-panel:rgba(30,41,59,.74); --bg-editor:rgba(15,23,42,.6); --border-color:rgba(45,212,191,.2); --shadow:rgba(0,0,0,.45); --footer-bg:rgba(15,23,42,.82); --input-bg:#0f172a; --tab-bg:rgba(30,41,59,.62); --btn-primary-bg:#0f766e; --btn-primary-text:#fff; --tab-active-bg:#0f766e; --tab-active-text:#fff; }
+    [data-skin="cristal"] body { background:radial-gradient(900px 520px at 88% -6%, rgba(20,184,166,.26), transparent 62%), radial-gradient(760px 520px at -6% 108%, rgba(14,165,233,.16), transparent 60%), var(--bg-body); background-attachment:fixed; }
+    [data-skin="cristal"] .card, [data-skin="cristal"] .utility-bar, [data-skin="cristal"] .app-footer, [data-skin="cristal"] .tool-nav, [data-skin="cristal"] .modal-box, [data-skin="cristal"] .site-card { backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    [data-skin="cristal"] .card { border-radius:16px; box-shadow:0 8px 30px var(--shadow); }
+    [data-skin="cristal"] .period-section, [data-skin="cristal"] .result-box, [data-skin="cristal"] .chart-box, [data-skin="cristal"] .strat-card, [data-skin="cristal"] .goal-row, [data-skin="cristal"] .debt-row { border-radius:12px; }
+    [data-skin="cristal"] .tab-btn { border-radius:12px; }
+    [data-skin="cristal"] .tab-btn.active { box-shadow:0 4px 14px color-mix(in srgb, var(--accent) 40%, transparent); }
+    [data-skin="cristal"] .btn, [data-skin="cristal"] .btn-secondary, [data-skin="cristal"] .util-btn, [data-skin="cristal"] .tool-btn { border-radius:10px; }
+    [data-skin="cristal"] input, [data-skin="cristal"] select { border-radius:10px; }
+    [data-skin="cristal"] #resultBox { background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%), var(--bg-editor); border-color:color-mix(in srgb, var(--accent) 40%, var(--border-color)); }
+    [data-skin="cristal"] .result-row.total-row { font-size:18px; color:var(--accent); }
+    .brand-logo { display:none; width:44px; height:44px; border-radius:12px; padding:2px; background:linear-gradient(135deg, #0f766e, #2dd4bf); box-shadow:0 6px 16px rgba(15,118,110,.35); flex-shrink:0; }
+    .brand-logo > span { display:flex; align-items:center; justify-content:center; width:100%; height:100%; background:#0f172a; border-radius:10px; color:#2dd4bf; }
+    .brand-logo svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    [data-skin="cristal"] .brand-logo { display:block; }
+    .header-left { display:flex; align-items:center; gap:12px; }
+    /* Selector de estilo */
+    .skin-wrap { position:relative; }
+    .skin-btn { width:34px; height:30px; }
+    .icon-btn.skin-btn:hover, .icon-btn.skin-btn[aria-expanded="true"] { color:var(--accent); border-color:var(--accent); }
+    body .header-container { z-index:30; }
+    .skin-menu { position:absolute; top:calc(100% + 8px); right:0; z-index:60; min-width:170px; background:var(--bg-panel); border:1px solid var(--border-color); border-radius:12px; padding:6px; box-shadow:0 12px 30px var(--shadow); backdrop-filter:blur(14px); display:none; flex-direction:column; gap:2px; }
+    .skin-menu.open { display:flex; }
+    .skin-menu .skin-title { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--text-muted); padding:4px 8px; }
+    .skin-opt { display:flex; align-items:center; gap:9px; background:transparent; border:none; color:var(--text-main); padding:7px 8px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; text-align:left; }
+    .skin-opt:hover { background:color-mix(in srgb, var(--accent) 12%, transparent); }
+    .skin-opt[aria-checked="true"] { color:var(--accent); background:color-mix(in srgb, var(--accent) 16%, transparent); }
+    .skin-sw { width:18px; height:18px; border-radius:50%; border:2px solid var(--border-color); flex-shrink:0; }
+    .skin-sw[data-sw="clasico"] { background:linear-gradient(135deg, #0f766e 50%, #14b8a6 50%); }
+    .skin-sw[data-sw="cristal"] { background:linear-gradient(135deg, #0f172a 40%, #2dd4bf 40%, #38bdf8); }
+    .skin-sw[data-sw="esmeralda"] { background:linear-gradient(135deg, #047857 50%, #34d399 50%); }
+    .skin-sw[data-sw="indigo"] { background:linear-gradient(135deg, #4f46e5 50%, #a5b4fc 50%); }
     /* ===== CIELO / ESTRELLAS / DECORACIONES (calcado del simulador CNC) ===== */
     .sky-overlay { position:fixed; top:0; left:0; width:100%; height:55vh; pointer-events:none; z-index:0; opacity:0; transition:opacity 1.2s ease; will-change:opacity; }
     .sky-overlay.visible { opacity:1; }
@@ -171,21 +211,7 @@
     .result-row .value { font-weight:700; color:var(--text-main); font-variant-numeric:tabular-nums; text-align:right; }
     .result-row .value.positive { color:var(--accent); }
     .result-row .value.negative { color:var(--danger); }
-    .result-row.total-row {
-      font-size:16px; font-weight:800; border-bottom:none;
-      margin:8px 0 4px; padding:11px 14px; border-radius:9px;
-      background:var(--bg-panel); border:1px solid var(--border-color);
-      transition:background .3s, border-color .3s;
-    }
-    .result-row.total-row .value { font-size:18px; }
-    .result-row.total-row:has(.value.positive) {
-      background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--bg-panel)), var(--bg-panel));
-      border-color:color-mix(in srgb, var(--accent) 45%, var(--border-color));
-    }
-    .result-row.total-row:has(.value.negative) {
-      background:linear-gradient(135deg, color-mix(in srgb, var(--danger) 16%, var(--bg-panel)), var(--bg-panel));
-      border-color:color-mix(in srgb, var(--danger) 45%, var(--border-color));
-    }
+    .result-row.total-row { font-size:15px; font-weight:700; padding-top:6px; border-top:2px solid var(--border-color); border-bottom:none; }
     .result-row.sep { margin-top:6px; border-top:1px solid var(--border-color); padding-top:8px; }
 
     /* Gráfico de pastel SVG */
@@ -218,7 +244,7 @@
     table.data-table th { background:var(--bg-editor); color:var(--text-muted); font-weight:600; }
     table.data-table tr:nth-child(even) { background:var(--bg-editor); }
     table.data-table td.num { text-align:right; font-variant-numeric:tabular-nums; }
-    table.data-table tr.next-holiday td { background:rgba(45,212,191,.16); font-weight:700; }
+    table.data-table tr.next-holiday td { background:color-mix(in srgb, var(--accent) 16%, transparent); font-weight:700; }
     table.data-table tr.past td { opacity:.55; }
     .table-scroll { overflow-x:auto; margin-top:6px; }
     .year-switch { display:flex; gap:6px; margin:10px 0; }
@@ -298,6 +324,39 @@
       100% { box-shadow:0 0 0 0 transparent, 0 2px 8px var(--shadow); }
     }
     .tool-reset { margin-left:auto; }
+    /* Distribución 50/30/20 */
+    .dist-presets { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px; }
+    .dist-base { font-size:13px; margin-bottom:8px; }
+    .dist-base strong { color:var(--accent); font-size:16px; }
+    .dist-bar { display:flex; height:16px; border-radius:20px; overflow:hidden; border:1px solid var(--border-color); background:var(--bg-editor); }
+    .dist-bar span { height:100%; transition:width .25s ease; }
+    #distBarN { background:var(--accent); } #distBarW { background:var(--color-restante); } #distBarS { background:var(--color-ahorro); }
+    .dist-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:12px; }
+    .dist-col { background:var(--bg-editor); border:1px solid var(--border-color); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:6px; }
+    .dist-head { display:flex; align-items:center; gap:7px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.3px; }
+    .dist-head strong { margin-left:auto; font-size:18px; letter-spacing:0; }
+    .dist-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+    .dist-col input[type=range] { width:100%; accent-color:var(--accent); cursor:pointer; padding:0; }
+    .dist-amt { font-size:12px; color:var(--text-muted); display:flex; justify-content:space-between; gap:8px; }
+    .dist-amt strong { color:var(--text-main); font-size:13px; }
+    .dist-amt.sub strong { color:var(--accent); }
+    @media (max-width:800px) { .dist-grid { grid-template-columns:1fr; } }
+    /* Avisos (toast) */
+    .toast { position:fixed; right:20px; bottom:70px; z-index:2000; display:flex; align-items:center; gap:10px; max-width:min(380px, calc(100vw - 40px)); padding:11px 16px; border-radius:10px; background:var(--accent); color:var(--btn-primary-text); font-size:13px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.35); transform:translateY(20px); opacity:0; pointer-events:none; transition:transform .3s ease, opacity .3s ease; }
+    .toast.show { transform:translateY(0); opacity:1; }
+    .toast .ic { width:18px; height:18px; }
+    /* Historial completo */
+    .hist-title { font-weight:700; font-size:13.5px; color:var(--text-main); }
+    .hist-title-input { font:inherit; font-weight:700; font-size:13.5px; padding:3px 6px; border:1px solid var(--accent); border-radius:5px; background:var(--input-bg); color:var(--text-main); width:min(260px, 100%); }
+    .hist-main { min-width:0; flex:1; display:flex; flex-direction:column; gap:2px; }
+    .hist-actions { display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end; }
+    .hist-btn { display:inline-flex; align-items:center; gap:4px; background:var(--bg-panel); color:var(--text-main); border:1px solid var(--border-color); padding:4px 9px; border-radius:6px; font-size:11.5px; font-weight:600; cursor:pointer; transition:all .15s; }
+    .hist-btn .ic { width:13px; height:13px; }
+    .hist-btn:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+    .hist-btn.del:hover:not(:disabled) { border-color:var(--danger); color:var(--danger); }
+    .hist-btn:disabled { opacity:.45; cursor:not-allowed; }
+    .history-item { flex-wrap:wrap; }
+    @media (max-width:600px) { .hist-actions { width:100%; justify-content:flex-start; } .toast { right:12px; left:12px; max-width:none; bottom:64px; } }
     .h2-row { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
     .h2-row h2 { margin:0; }
     .info-btn { background:transparent; border:1px solid var(--border-color); color:var(--text-muted); width:26px; height:26px; border-radius:50%; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; transition:all .15s; }
@@ -308,7 +367,6 @@
     .other-sites h2 { font-size:16px; margin:0 0 4px; color:var(--text-main); }
     .other-sites > p { margin:0 0 12px; font-size:12.5px; color:var(--text-muted); }
     .site-card { display:flex; gap:14px; align-items:stretch; background:var(--bg-panel); border:1px solid var(--border-color); border-radius:10px; overflow:hidden; text-decoration:none; color:inherit; max-width:620px; transition:border-color .15s, transform .15s, box-shadow .15s; }
-    .site-card + .site-card { margin-top:12px; }
     .site-card:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 6px 16px var(--shadow); }
     .site-thumb { width:200px; flex-shrink:0; background:var(--bg-editor); display:flex; align-items:center; justify-content:center; color:var(--text-muted); }
     .site-thumb img { width:100%; height:100%; object-fit:cover; display:block; aspect-ratio:1200/630; }
@@ -320,7 +378,7 @@
     @media (max-width:600px) { .site-card { flex-direction:column; } .site-thumb { width:100%; } .site-info { padding:0 14px 14px; } }
     .form-group.sync { position:relative; }
     .sync-hint { position:absolute; top:-3px; right:0; line-height:1; }
-    .chip { display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:10px; background:rgba(45,212,191,.14); color:var(--accent); border:1px solid var(--accent); font-family:inherit; }
+    .chip { display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:10px; background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent); border:1px solid var(--accent); font-family:inherit; }
     .chip .ic { width:11px; height:11px; }
     .chip-btn { background:transparent; cursor:pointer; color:var(--text-muted); border-color:var(--border-color); }
     .chip-btn:hover { color:var(--accent); border-color:var(--accent); }
@@ -417,6 +475,12 @@
       <symbol id="ic-file" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h7"/></symbol>
       <symbol id="ic-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.6h4.6"/></symbol>
       <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
+      <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v10A1.5 1.5 0 0 0 5.5 17H8"/></symbol>
+      <symbol id="ic-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.1-.4-1.2.3-2.4 1.6-2.4H17a4 4 0 0 0 4-4C21 6.9 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10.5" cy="7.4" r="1.1"/><circle cx="15" cy="7.4" r="1.1"/></symbol>
+      <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+      <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 8.5l5-5 5 5M4 20h16"/></symbol>
+      <symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3v9h9A9 9 0 1 1 12 3z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+      <symbol id="ic-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></symbol>
       <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.9l-5.2 2.9 1-5.9L3.5 9.7l5.9-.8z"/></symbol>
     </defs>
   </svg>
@@ -425,8 +489,11 @@
 
   <header class="header-container">
     <div class="header-left">
+      <div class="brand-logo" aria-hidden="true"><span><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg></span></div>
+      <div class="titles">
       <h1 id="mainTitle">Calculadora Laboral y Financiera <span class="accent">RD</span></h1>
       <p class="sub-label" id="subLabel">Sueldo neto, presupuesto y herramientas laborales.</p>
+      </div>
     </div>
     <div class="header-right">
       <span class="deco-icon sun" id="decoSun" aria-hidden="true">☀️</span>
@@ -438,6 +505,16 @@
           <span class="theme-option hidden" id="themeTextNight">Modo Noche</span>
         </span>
       </button>
+      <div class="skin-wrap" id="skinWrap">
+        <button type="button" class="icon-btn skin-btn" id="btnSkin" aria-haspopup="menu" aria-expanded="false" aria-label="Estilo" title="Estilo"><svg class="ic"><use href="#ic-palette"/></svg></button>
+        <div class="skin-menu" id="skinMenu" role="menu">
+          <div class="skin-title" data-t="skinTitle">Estilo</div>
+          <button type="button" class="skin-opt" role="menuitemradio" data-skin="clasico"><span class="skin-sw" data-sw="clasico"></span><span data-t="skinClasico">Clásico</span></button>
+          <button type="button" class="skin-opt" role="menuitemradio" data-skin="cristal"><span class="skin-sw" data-sw="cristal"></span><span data-t="skinCristal">Cristal</span></button>
+          <button type="button" class="skin-opt" role="menuitemradio" data-skin="esmeralda"><span class="skin-sw" data-sw="esmeralda"></span><span data-t="skinEsmeralda">Esmeralda</span></button>
+          <button type="button" class="skin-opt" role="menuitemradio" data-skin="indigo"><span class="skin-sw" data-sw="indigo"></span><span data-t="skinIndigo">Índigo</span></button>
+        </div>
+      </div>
       <div class="lang-selector" id="langSelector" data-lang="es">
         <span class="lang-slider"></span>
         <button class="active" data-lang="es" type="button">ES</button>
@@ -455,11 +532,14 @@
   <div class="utility-bar" id="utilityBar">
     <button class="util-btn" id="btnReadonly" onclick="toggleReadonly()"><svg class="ic"><use href="#ic-lock"/></svg> <span data-t="btnReadonlyOff">Modo lectura: OFF</span></button>
     <button class="util-btn" onclick="saveSnapshot()"><svg class="ic"><use href="#ic-save"/></svg> <span data-t="btnSaveSnapshot">Guardar en historial</span></button>
+    <button class="util-btn" onclick="copySummary()"><svg class="ic"><use href="#ic-copy"/></svg> <span data-t="btnCopySummary">Copiar resumen</span></button>
     <button class="util-btn" onclick="exportCSV()"><svg class="ic"><use href="#ic-download"/></svg> <span data-t="btnExportCSV">Exportar CSV</span></button>
     <button class="util-btn" onclick="window.print()"><svg class="ic"><use href="#ic-printer"/></svg> <span data-t="btnPrint">Imprimir / PDF</span></button>
     <button class="util-btn" data-edit onclick="loadExample()"><svg class="ic"><use href="#ic-sparkle"/></svg> <span data-t="btnLoadExample">Cargar ejemplo</span></button>
     <button class="util-btn util-danger" data-edit onclick="clearAll()"><svg class="ic"><use href="#ic-trash"/></svg> <span data-t="btnClearAll">Limpiar todo</span></button>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#ic-star"/></svg><span id="toastMsg"></span></div>
 
   <main class="container">
 
@@ -565,9 +645,10 @@
         <button type="button" class="tool-btn" data-tool="extras"><svg class="ic"><use href="#ic-timer"/></svg><span data-t="navExtras">Horas extras</span></button>
         <button type="button" class="tool-btn" data-tool="fx"><svg class="ic"><use href="#ic-exchange"/></svg><span data-t="navFx">Conversor USD</span></button>
         <button type="button" class="tool-btn" data-tool="metas"><svg class="ic"><use href="#ic-target"/></svg><span data-t="navMetas">Metas de ahorro</span></button>
+        <button type="button" class="tool-btn" data-tool="dist"><svg class="ic"><use href="#ic-pie"/></svg><span data-t="navDist">Distribución 50/30/20</span></button>
         <button type="button" class="tool-btn" data-tool="deudas"><svg class="ic"><use href="#ic-card"/></svg><span data-t="navDeudas">Deudas</span></button>
         <button type="button" class="tool-btn" data-tool="hist"><svg class="ic"><use href="#ic-chart"/></svg><span data-t="navHist">Historial mensual</span></button>
-        <button type="button" class="tool-btn" data-tool="ces"><svg class="ic"><use href="#ic-file"/></svg><span data-t="navCes">Cesantía</span></button>
+        <button type="button" class="tool-btn" data-tool="ces"><svg class="ic"><use href="#ic-scale"/></svg><span data-t="navCes">Liquidación</span></button>
         <button type="button" class="tool-btn tool-reset" id="btnResetTools"><svg class="ic"><use href="#ic-reset"/></svg><span data-t="btnResetTools">Restablecer herramientas</span></button>
       </div>
 
@@ -729,6 +810,45 @@
         <div class="info-note" data-t="notaMetas"></div>
       </div>
 
+      <div class="card tool-card" data-tool="dist">
+        <h2 data-t="titleDist">Distribución 50 / 30 / 20</h2>
+        <p class="muted-note" data-t="distIntro"></p>
+        <div class="dist-presets">
+          <button type="button" class="btn-secondary" data-dist-preset="50,30,20">50 / 30 / 20</button>
+          <button type="button" class="btn-secondary" data-dist-preset="60,20,20">60 / 20 / 20</button>
+          <button type="button" class="btn-secondary" data-dist-preset="45,25,30" data-t="distAggressive">Ahorro agresivo</button>
+        </div>
+        <div class="dist-base"><span data-t="distBase">Sueldo neto mensual</span>: <strong id="distBase">—</strong></div>
+        <div class="dist-bar" aria-hidden="true"><span id="distBarN"></span><span id="distBarW"></span><span id="distBarS"></span></div>
+        <div class="dist-grid">
+          <div class="dist-col">
+            <div class="dist-head"><span class="dist-dot" style="background:var(--accent)"></span><span data-t="distNeeds">Necesidades</span><strong id="distPctN">50%</strong></div>
+            <input type="range" id="distN" min="0" max="100" step="1" value="50" aria-labelledby="distPctN">
+            <div class="dist-amt"><span data-t="distMonth">Mensual</span> <strong id="distAmtN">—</strong></div>
+            <div class="dist-amt sub"><span id="distPerLbl">Por período</span> <strong id="distPerN">—</strong></div>
+            <p class="muted-note" data-t="distNeedsHint"></p>
+          </div>
+          <div class="dist-col">
+            <div class="dist-head"><span class="dist-dot" style="background:var(--color-restante)"></span><span data-t="distWants">Gustos</span><strong id="distPctW">30%</strong></div>
+            <input type="range" id="distW" min="0" max="100" step="1" value="30" aria-labelledby="distPctW">
+            <div class="dist-amt"><span data-t="distMonth">Mensual</span> <strong id="distAmtW">—</strong></div>
+            <div class="dist-amt sub"><span class="distPerLbl2">Por período</span> <strong id="distPerW">—</strong></div>
+            <p class="muted-note" data-t="distWantsHint"></p>
+          </div>
+          <div class="dist-col">
+            <div class="dist-head"><span class="dist-dot" style="background:var(--color-ahorro)"></span><span data-t="distSavings">Ahorro e inversión</span><strong id="distPctS">20%</strong></div>
+            <input type="range" id="distS" min="0" max="100" step="1" value="20" aria-labelledby="distPctS">
+            <div class="dist-amt"><span data-t="distMonth">Mensual</span> <strong id="distAmtS">—</strong></div>
+            <div class="dist-amt sub"><span data-t="distYear">Proyección a 1 año</span> <strong id="distYearS">—</strong></div>
+            <p class="muted-note" data-t="distSavingsHint"></p>
+          </div>
+        </div>
+        <div class="result-box" style="margin-top:12px;">
+          <div class="result-row"><span class="label" data-t="distRealTitle">Tu presupuesto actual</span><span class="value" id="distReal">—</span></div>
+        </div>
+        <div class="info-note" data-t="distNote"></div>
+      </div>
+
       <div class="card tool-card" data-tool="deudas">
         <h2 data-t="titleDeudas">Deudas y Préstamos</h2>
         <h3 class="sub" style="margin-top:0;" data-t="subLoan">Simulador de cuotas</h3>
@@ -772,11 +892,54 @@
       </div>
 
       <div class="card tool-card" data-tool="ces">
-        <h2 data-t="titleCesantia">Cesantía y Prestaciones Laborales</h2>
-        <div class="link-card">
+        <h2 data-t="titleLiq">Liquidación Laboral</h2>
+        <div class="grid-2">
+          <div class="form-group sync">
+            <span class="sync-hint" data-sync="liqSalario"></span>
+            <label for="liqSalario" data-t="labelLiqSalario">Salario mensual promedio (RD$)</label>
+            <input type="number" id="liqSalario" min="0" step="100" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label for="liqTipo" data-t="labelLiqTipo">Tipo de terminación</label>
+            <select id="liqTipo">
+              <option value="" data-t="optDesahucio">Desahucio (el empleador termina el contrato)</option>
+              <option value="renuncia" data-t="optRenuncia">Renuncia (el trabajador se retira)</option>
+              <option value="causa" data-t="optCausa">Despido con causa justificada</option>
+            </select>
+          </div>
+          <div class="form-group sync">
+            <span class="sync-hint" data-sync="liqIngreso"></span>
+            <label for="liqIngreso" data-t="labelFechaIngreso">Fecha de ingreso</label>
+            <input type="date" id="liqIngreso">
+          </div>
+          <div class="form-group sync">
+            <span class="sync-hint" data-sync="liqSalida"></span>
+            <label for="liqSalida" data-t="labelLiqSalida">Fecha de salida (vacío = hoy)</label>
+            <input type="date" id="liqSalida">
+          </div>
+          <div class="form-group">
+            <label for="liqPrea" data-t="labelLiqPrea">¿El empleador dio el preaviso a tiempo?</label>
+            <select id="liqPrea"><option value="" data-t="optNo">No</option><option value="1" data-t="optSi">Sí</option></select>
+          </div>
+          <div class="form-group">
+            <label for="liqVac" data-t="labelLiqVac">¿Ya disfrutó las vacaciones del último año completo?</label>
+            <select id="liqVac"><option value="" data-t="optNo">No</option><option value="1" data-t="optSi">Sí</option></select>
+          </div>
+        </div>
+        <div class="result-box" style="margin-top:12px;">
+          <div class="result-row"><span class="label" data-t="resLiqTiempo">Tiempo laborado</span><span class="value" id="liqTiempo">—</span></div>
+          <div class="result-row"><span class="label" data-t="resLiqDiario">Salario diario (÷ 23.83)</span><span class="value" id="liqDiario">—</span></div>
+          <div class="result-row"><span class="label" data-t="resLiqPrea">Preaviso</span><span class="value" id="liqPreaV">—</span></div>
+          <div class="result-row"><span class="label" data-t="resLiqCes">Auxilio de cesantía</span><span class="value" id="liqCesV">—</span></div>
+          <div class="result-row"><span class="label" data-t="resLiqVac">Vacaciones</span><span class="value" id="liqVacV">—</span></div>
+          <div class="result-row"><span class="label" data-t="resLiqReg">Regalía pascual proporcional</span><span class="value" id="liqRegV">—</span></div>
+          <div class="result-row total-row"><span class="label" data-t="resLiqTotal">Total estimado a recibir</span><span class="value positive" id="liqTotal">—</span></div>
+        </div>
+        <div class="info-note" data-t="notaLiq"></div>
+        <div class="link-card" style="margin-top:12px;">
           <div class="link-text">
             <strong data-t="textoCesantia">¿Necesitas calcular tu cesantía o prestaciones?</strong>
-            <p data-t="textoCesantiaDesc">Consulta el portal del Ministerio de Trabajo.</p>
+            <p data-t="textoCesantiaDesc">Compara tu resultado con la calculadora oficial del Ministerio de Trabajo.</p>
           </div>
           <a href="https://calculo.mt.gob.do/" target="_blank" rel="noopener" class="btn"><span data-t="btnCesantia">Ir a la calculadora oficial →</span></a>
         </div>
@@ -818,21 +981,11 @@
         <em data-t="cncOpen">Abrir simulador →</em>
       </div>
     </a>
-    <a class="site-card" href="https://simuladorcnc2d.github.io/FrancOS-Backup/" target="_blank" rel="noopener">
-      <div class="site-thumb">
-        <img src="https://simuladorcnc2d.github.io/FrancOS-Backup/preview.png" alt="" loading="lazy" width="1200" height="630" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'<svg class=&quot;ic&quot;><use href=&quot;#ic-toolbox&quot;/></svg>'}))">
-      </div>
-      <div class="site-info">
-        <strong data-t="bkName">FrancOS Backup</strong>
-        <span data-t="bkDesc">Respaldo automático de tu USB, tarjeta, teléfono, cámara y carpetas. Gratis y de código abierto.</span>
-        <em data-t="bkOpen">Abrir página →</em>
-      </div>
-    </a>
   </section>
 
   <footer class="app-footer">
     <div class="footer-left">
-      <button type="button" class="version" id="versionTag" onclick="abrirModal('changes')" title="Novedades">v2.3.8</button>
+      <button type="button" class="version" id="versionTag" onclick="abrirModal('changes')" title="Novedades">v2.4.0</button>
       <span class="status-indicator"><span class="status-dot"></span><span id="statusText" data-t="statusText">Sistemas estables</span></span>
       <span>|</span>
       <a onclick="abrirModal('terms')" data-t="footerTerms">Términos</a>
@@ -863,7 +1016,7 @@
     // ===================================================================
     //  CALCULADORA LABORAL Y FINANCIERA RD — FrancOS 2.1
     // ===================================================================
-    const VERSION = '2.3.8';
+    const VERSION = '2.4.0';
     const STORAGE_KEY = 'francos_calc_rd_v5';
     const $ = id => document.getElementById(id);
 
@@ -900,7 +1053,7 @@
         barNeto:'Neto', barSobrante:'Sobrante', barFaltante:'Falta',
         colPeriodo:'Período', colBruto:'Bruto', colAFP:'AFP/ARS', colISR:'ISR', colBono:'Bono',
         colNeto:'Neto', colGastos:'Gastos', colRestante:'Restante', rowTotal:'Total',
-        histEmpty:'Aún no has guardado cálculos. Pulsa "Guardar en historial" para añadir uno.',
+        histEmpty:'Aún no has guardado cálculos. Pulsa "Guardar en historial" para añadir uno y poder cargarlo después.',
         titleTiempo:'Tiempo Laborando',
         labelFechaIngreso:'Fecha de ingreso', labelFechaSalida:'Fecha de salida (opcional)',
         resLabelTiempoTotal:'Tiempo total laborado', resLabelDiasTotal:'Días totales',
@@ -920,7 +1073,7 @@
         tssNote:(o)=>'Porcentajes del trabajador: AFP ' + o.afp + '% y ARS/SFS ' + o.ars + '% (editables arriba). Topes mensuales de cotización TSS 2026: AFP ' + o.capAfp + ' y SFS ' + o.capSfs + ' (salario mínimo cotizable RD$23,223). El aporte patronal no se descuenta de tu sueldo.',
         titleCesantia:'Cesantía y Prestaciones Laborales',
         textoCesantia:'¿Necesitas calcular tu cesantía o prestaciones?',
-        textoCesantiaDesc:'Calcula tu cesantía y prestaciones con la calculadora oficial del Ministerio de Trabajo.',
+        textoCesantiaDesc:'Compara tu resultado con la calculadora oficial del Ministerio de Trabajo.',
         btnCesantia:'Ir a la calculadora oficial →',
         titleFeriados:'Calendario de Feriados (República Dominicana)',
         textoFeriadosIntro:'Consulta los feriados oficiales. Abre el calendario digital o revisa la lista de referencia de abajo.',
@@ -948,7 +1101,7 @@
         modalAboutTitle:'Acerca de',
         modalAbout:(v)=>'<p><strong>Calculadora Laboral y Financiera RD</strong> — v' + v + '</p><p>Herramienta para estimar sueldo neto, presupuesto por período, vacaciones, regalía pascual y tiempo laborado en República Dominicana.</p><p>Desarrollado por <strong>FrancOS</strong> — Mecatrónico. Apasionado por la electrónica, la programación y el control numérico.</p><div class="github-profile">' + GH_SVG + '<a href="https://github.com/SimuladorCNC2D" target="_blank" rel="noopener">github.com/SimuladorCNC2D</a></div><p style="margin-top:10px;">💡 <a href="mailto:francos.dev@outlook.com">Contactar por correo</a> para reportar bugs o sugerencias.</p>',
         changelogTitle:'Novedades',
-        changelog:[["Sueldo y presupuesto", ["Todos los períodos a la vista, con un gráfico interactivo que muestra en qué se va tu dinero.", "Elige pago mensual, quincenal o semanal, y carga un ejemplo adaptado a cada uno.", "Descuentos de ley (AFP, ARS e ISR) que puedes activar o ajustar a tu caso."]], ["Nuevas herramientas", ["Horas extras y recargos.", "Conversor RD$ ↔ USD con la tasa del día.", "Metas de ahorro con barra de progreso.", "Deudas y préstamos: compara estrategias para salir de ellas más rápido.", "Historial mensual con gráfico anual.", "Calculadora de AFP y ARS."]], ["Herramientas laborales", ["Todas en una sola pantalla, con accesos directos para ir a la que necesites.", "Se completan solas con tu salario y tus fechas, y puedes restablecerlas cuando quieras."]], ["Feriados", ["Calendario de 2025, 2026 y 2027, que abre en el año en curso.", "Acceso directo al calendario oficial del Ministerio de Trabajo del año que consultas."]], ["Experiencia", ["Diseño más claro y moderno.", "Modo día/noche y cambio de idioma español/inglés al instante.", "Modo lectura para consultar tus datos sin modificarlos.", "Mejoras de estabilidad y precisión en los cálculos.", "Los montos finales de cada herramienta ahora resaltan con una franja de color, para encontrarlos de un vistazo."]], ["Más", ["Nueva sección con otras páginas que te podrían interesar."]]],
+        changelog:[["Sueldo y presupuesto", ["Todos los períodos a la vista, con un gráfico interactivo que muestra en qué se va tu dinero.", "Elige pago mensual, quincenal o semanal, y carga un ejemplo adaptado a cada uno.", "Descuentos de ley (AFP, ARS e ISR) que puedes activar o ajustar a tu caso.", "Historial completo: guarda cada cálculo y cárgalo de nuevo, duplícalo, renómbralo o elimínalo.", "Botón «Copiar resumen» para compartir tu resultado."]], ["Nuevas herramientas", ["Horas extras y recargos.", "Conversor RD$ ↔ USD con la tasa del día.", "Metas de ahorro con barra de progreso.", "Deudas y préstamos: compara estrategias para salir de ellas más rápido.", "Historial mensual con gráfico anual.", "Calculadora de AFP y ARS.", "Distribución 50/30/20 con controles ajustables y proyección de ahorro.", "Liquidación laboral: preaviso, cesantía, vacaciones y regalía en una sola pantalla."]], ["Herramientas laborales", ["Todas en una sola pantalla, con accesos directos para ir a la que necesites.", "Se completan solas con tu salario y tus fechas, y puedes restablecerlas cuando quieras."]], ["Feriados", ["Calendario de 2025, 2026 y 2027, que abre en el año en curso.", "Acceso directo al calendario oficial del Ministerio de Trabajo del año que consultas."]], ["Experiencia", ["Diseño más claro y moderno, con estilos a elegir: Clásico, Cristal, Esmeralda e Índigo.", "Avisos discretos en lugar de ventanas emergentes.", "Modo día/noche y cambio de idioma español/inglés al instante.", "Modo lectura para consultar tus datos sin modificarlos.", "Mejoras de estabilidad y precisión en los cálculos."]], ["Más", ["Nueva sección con otras páginas que te podrían interesar."]]],
               },
       en: {
         title:'Labor & Financial Calculator', titleAccent:'DR',
@@ -1000,7 +1153,7 @@
         tssNote:(o)=>'Employee rates: AFP ' + o.afp + '% and ARS/SFS ' + o.ars + '% (editable above). TSS 2026 monthly contribution caps: AFP ' + o.capAfp + ' and SFS ' + o.capSfs + ' (minimum contributory salary RD$23,223). Employer contributions are not deducted from your pay.',
         titleCesantia:'Severance & Labor Benefits',
         textoCesantia:'Need to calculate your severance or benefits?',
-        textoCesantiaDesc:'Calculate your severance and benefits with the Ministry of Labor\'s official calculator.',
+        textoCesantiaDesc:'Compare your result with the Ministry of Labor\'s official calculator.',
         btnCesantia:'Go to the official calculator →',
         titleFeriados:'Holiday Calendar (Dominican Republic)',
         textoFeriadosIntro:'Check the official holidays. Open the digital calendar or review the reference list below.',
@@ -1028,7 +1181,7 @@
         modalAboutTitle:'About',
         modalAbout:(v)=>'<p><strong>Labor &amp; Financial Calculator DR</strong> — v' + v + '</p><p>Tool to estimate net salary, per-period budget, vacation, Christmas bonus and time worked in the Dominican Republic.</p><p>Developed by <strong>FrancOS</strong> — Mechatronics. Passionate about electronics, programming and numerical control.</p><div class="github-profile">' + GH_SVG + '<a href="https://github.com/SimuladorCNC2D" target="_blank" rel="noopener">github.com/SimuladorCNC2D</a></div><p style="margin-top:10px;">💡 <a href="mailto:francos.dev@outlook.com">Contact by email</a> to report bugs or suggestions.</p>',
         changelogTitle:'What\'s new',
-        changelog:[["Salary and budget", ["All periods at a glance, with an interactive chart showing where your money goes.", "Choose monthly, fortnightly or weekly pay, and load an example tailored to each.", "Statutory deductions (AFP, ARS and ISR) you can turn on or adjust to your case."]], ["New tools", ["Overtime and surcharges.", "RD$ ↔ USD converter with today's rate.", "Savings goals with a progress bar.", "Debts and loans: compare strategies to become debt-free faster.", "Monthly history with a yearly chart.", "AFP and ARS calculator."]], ["Labor tools", ["All on a single screen, with shortcuts to jump to the one you need.", "They fill in automatically from your salary and dates, and you can reset them whenever you like."]], ["Holidays", ["Calendar for 2025, 2026 and 2027, opening on the current year.", "Direct access to the Ministry of Labor's official calendar for the year you are viewing."]], ["Experience", ["A clearer, more modern design.", "Day/night mode and instant Spanish/English switching.", "Read-only mode to view your data without changing it.", "Stability and calculation accuracy improvements.", "Each tool's final amount now stands out with a highlighted band, so you can spot it at a glance."]], ["More", ["New section with other pages you might like."]]]
+        changelog:[["Salary and budget", ["All periods at a glance, with an interactive chart showing where your money goes.", "Choose monthly, fortnightly or weekly pay, and load an example tailored to each.", "Statutory deductions (AFP, ARS and ISR) you can turn on or adjust to your case.", "Full history: save each calculation and load it again, duplicate it, rename it or delete it.", "“Copy summary” button to share your result."]], ["New tools", ["Overtime and surcharges.", "RD$ ↔ USD converter with today's rate.", "Savings goals with a progress bar.", "Debts and loans: compare strategies to become debt-free faster.", "Monthly history with a yearly chart.", "AFP and ARS calculator.", "50/30/20 split with adjustable sliders and a savings projection.", "Severance and final pay: notice, severance, vacation and Christmas bonus on a single screen."]], ["Labor tools", ["All on a single screen, with shortcuts to jump to the one you need.", "They fill in automatically from your salary and dates, and you can reset them whenever you like."]], ["Holidays", ["Calendar for 2025, 2026 and 2027, opening on the current year.", "Direct access to the Ministry of Labor's official calendar for the year you are viewing."]], ["Experience", ["A clearer, more modern design, with styles to choose from: Classic, Glass, Emerald and Indigo.", "Discreet notices instead of pop-up windows.", "Day/night mode and instant Spanish/English switching.", "Read-only mode to view your data without changing it.", "Stability and calculation accuracy improvements."]], ["More", ["New section with other pages you might like."]]]
               }
     };
 
@@ -1096,8 +1249,28 @@
       notaHist:'Each month stores your net pay, expenses (excluding savings) and savings taken from the Salary & Budget tab. You can also type or correct amounts directly in the table.'
     });
 
-Object.assign(T.es, { expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<ul><li>Todo lo que anotas en los gastos de cada período se resta de tu sueldo neto.</li><li>Los renglones cuyo nombre incluye la palabra <strong>«ahorro»</strong> se cuentan como ahorro: «Ahorro», «Ahorro 2», «Ahorro viaje»…</li><li>Puedes añadir todos los que quieras; se suman juntos en el gráfico y en el historial.</li><li>Un renglón con otro nombre (por ejemplo, «Fondo escolar») se cuenta como gasto normal.</li><li>El <strong>restante</strong> es lo que queda después de gastos y ahorro.</li></ul>', holNoData:y=>'Aún no tenemos la tabla de feriados de ' + y + ' en esta página. Consúltala en el calendario oficial con el botón «Abrir calendario oficial».', otherTitle:'Otras páginas que te podrían interesar', otherSub:'Más herramientas hechas por FrancOS.', cncName:'Simulador de Código G (CNC 2D)', cncDesc:'Simula y visualiza tu código G en 2D: trayectorias, cotas, tiempos de mecanizado y ejecución paso a paso.', cncOpen:'Abrir simulador →', bkName:'FrancOS Backup', bkDesc:'Respaldo automático de tu USB, tarjeta, teléfono, cámara y carpetas. Gratis y de código abierto.', bkOpen:'Abrir página →', syncAuto:'Auto', syncBack:'Volver a auto', syncTitle:'Usar de nuevo el valor de la calculadora principal', btnResetTools:'Restablecer herramientas', confirmResetTools:'¿Restablecer los campos de todas las herramientas? Tus metas, deudas e historial mensual no se borran.' });
-    Object.assign(T.en, { expInfoTitle:'How expenses are counted', expInfoBody:'<ul><li>Everything you enter in each period\'s expenses is subtracted from your net salary.</li><li>Lines whose name includes the word <strong>“savings”</strong> are counted as savings: “Savings”, “Savings 2”, “Travel savings”…</li><li>You can add as many as you like; they are added together in the chart and in the history.</li><li>A line with any other name (for example, “School fund”) is counted as a regular expense.</li><li>The <strong>remaining</strong> amount is what is left after expenses and savings.</li></ul>', holNoData:y=>'We do not have the ' + y + ' holiday table on this page yet. See it in the official calendar with the “Open official calendar” button.', otherTitle:'Other pages you might like', otherSub:'More tools made by FrancOS.', cncName:'G-Code Simulator (2D CNC)', cncDesc:'Simulate and visualize your G-code in 2D: toolpaths, dimensions, machining times and step-by-step execution.', cncOpen:'Open simulator →', bkName:'FrancOS Backup', bkDesc:'Automatic backup for your USB drive, card, phone, camera and folders. Free and open source.', bkOpen:'Open page →', syncAuto:'Auto', syncBack:'Back to auto', syncTitle:'Use the main calculator value again', btnResetTools:'Reset tools', confirmResetTools:'Reset the fields of all tools? Your goals, debts and monthly history are kept.' });
+Object.assign(T.es, {
+      navDist:'Distribución 50/30/20', titleDist:'Distribución 50 / 30 / 20', distIntro:'Reparte tu sueldo neto en necesidades, gustos y ahorro. Mueve un control y los otros se ajustan para sumar siempre 100 %.', distAggressive:'Ahorro agresivo', distBase:'Sueldo neto mensual', distNeeds:'Necesidades', distWants:'Gustos', distSavings:'Ahorro e inversión', distMonth:'Mensual', distPeriod:'Por período', distYear:'Proyección a 1 año',
+      distNeedsHint:'Vivienda, supermercado, luz, agua, internet y transporte.', distWantsHint:'Salidas, restaurantes, suscripciones y compras personales.', distSavingsHint:'Fondo de emergencia, certificados financieros y metas.',
+      distRealTitle:'Tu presupuesto actual', distRealVal:(g, s)=>'Gastos ' + g + ' % · Ahorro ' + s + ' % del neto', distNote:'Es una guía de referencia, no una regla obligatoria: ajusta los porcentajes a tu situación. La base es el sueldo neto de la pestaña Sueldo y Presupuesto.',
+      titleLiq:'Liquidación Laboral', labelLiqSalario:'Salario mensual promedio (RD$)', labelLiqTipo:'Tipo de terminación', optDesahucio:'Desahucio (el empleador termina el contrato)', optRenuncia:'Renuncia (el trabajador se retira)', optCausa:'Despido con causa justificada', labelLiqSalida:'Fecha de salida (vacío = hoy)', labelLiqPrea:'¿El empleador dio el preaviso a tiempo?', labelLiqVac:'¿Ya disfrutó las vacaciones del último año completo?', optNo:'No', optSi:'Sí',
+      resLiqTiempo:'Tiempo laborado', resLiqDiario:'Salario diario (÷ 23.83)', resLiqPrea:'Preaviso', resLiqCes:'Auxilio de cesantía', resLiqVac:'Vacaciones', resLiqReg:'Regalía pascual proporcional', resLiqTotal:'Total estimado a recibir',
+      liqLine:(d, a)=>d + (d === 1 ? ' día' : ' días') + ' · ' + a, liqMonths:(m, a)=>m + ' meses · ' + a, liqNone:'No corresponde', liqNA:'No aplica en este caso',
+      notaLiq:'Cálculo referencial con el Código de Trabajo (Arts. 76, 80, 177, 180 y 219): preaviso y cesantía solo en desahucio; vacaciones y regalía se pagan en cualquier terminación. Los resultados pueden variar según tu contrato, el promedio de tu salario y la interpretación aplicada: compáralos con la calculadora oficial.',
+      textoCesantia:'¿Quieres confirmar tu cálculo?', navCes:'Liquidación',
+    });
+    Object.assign(T.es, { skinTitle:'Estilo', skinClasico:'Clásico', skinCristal:'Cristal', skinEsmeralda:'Esmeralda', skinIndigo:'Índigo', histLoad:'Cargar', histRename:'Renombrar', histDup:'Duplicar', histDel:'Eliminar', histDefaultName:d=>'Cálculo ' + d, histCopyName:n=>n + ' (copia)', histLoaded:'Cálculo cargado en la calculadora.', histDuplicated:'Registro duplicado.', confirmDelHist:'¿Eliminar este registro del historial?', btnCopySummary:'Copiar resumen', sumTitle:'📊 Resumen financiero (FrancOS)', sumNet:'Sueldo neto', sumExp:'Gastos', sumSav:'Ahorro', sumRest:'Restante', sumCopied:'Resumen copiado al portapapeles.', expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<ul><li>Todo lo que anotas en los gastos de cada período se resta de tu sueldo neto.</li><li>Los renglones cuyo nombre incluye la palabra <strong>«ahorro»</strong> se cuentan como ahorro: «Ahorro», «Ahorro 2», «Ahorro viaje»…</li><li>Puedes añadir todos los que quieras; se suman juntos en el gráfico y en el historial.</li><li>Un renglón con otro nombre (por ejemplo, «Fondo escolar») se cuenta como gasto normal.</li><li>El <strong>restante</strong> es lo que queda después de gastos y ahorro.</li></ul>', holNoData:y=>'Aún no tenemos la tabla de feriados de ' + y + ' en esta página. Consúltala en el calendario oficial con el botón «Abrir calendario oficial».', otherTitle:'Otras páginas que te podrían interesar', otherSub:'Más herramientas hechas por FrancOS.', cncName:'Simulador de Código G (CNC 2D)', cncDesc:'Simula y visualiza tu código G en 2D: trayectorias, cotas, tiempos de mecanizado y ejecución paso a paso.', cncOpen:'Abrir simulador →', syncAuto:'Auto', syncBack:'Volver a auto', syncTitle:'Usar de nuevo el valor de la calculadora principal', btnResetTools:'Restablecer herramientas', confirmResetTools:'¿Restablecer los campos de todas las herramientas? Tus metas, deudas e historial mensual no se borran.' });
+    Object.assign(T.en, {
+      navDist:'50/30/20 split', titleDist:'50 / 30 / 20 Split', distIntro:'Split your net salary into needs, wants and savings. Move one slider and the others adjust to always add up to 100%.', distAggressive:'Aggressive saving', distBase:'Monthly net salary', distNeeds:'Needs', distWants:'Wants', distSavings:'Savings & investing', distMonth:'Monthly', distPeriod:'Per period', distYear:'1-year projection',
+      distNeedsHint:'Housing, groceries, electricity, water, internet and transport.', distWantsHint:'Going out, restaurants, subscriptions and personal shopping.', distSavingsHint:'Emergency fund, financial certificates and goals.',
+      distRealTitle:'Your current budget', distRealVal:(g, s)=>'Expenses ' + g + '% · Savings ' + s + '% of net', distNote:'This is a reference guide, not a strict rule: adjust the percentages to your situation. The base is the net salary from the Salary & Budget tab.',
+      titleLiq:'Severance & Final Pay', labelLiqSalario:'Average monthly salary (RD$)', labelLiqTipo:'Type of termination', optDesahucio:'Dismissal without cause (employer ends the contract)', optRenuncia:'Resignation (employee leaves)', optCausa:'Dismissal with just cause', labelLiqSalida:'End date (empty = today)', labelLiqPrea:'Did the employer give notice in time?', labelLiqVac:'Did you already take the vacation of the last full year?', optNo:'No', optSi:'Yes',
+      resLiqTiempo:'Time worked', resLiqDiario:'Daily salary (÷ 23.83)', resLiqPrea:'Notice pay', resLiqCes:'Severance pay', resLiqVac:'Vacation', resLiqReg:'Proportional Christmas bonus', resLiqTotal:'Estimated total to receive',
+      liqLine:(d, a)=>d + (d === 1 ? ' day' : ' days') + ' · ' + a, liqMonths:(m, a)=>m + ' months · ' + a, liqNone:'Not applicable', liqNA:'Does not apply in this case',
+      notaLiq:'Reference calculation based on the Labor Code (Arts. 76, 80, 177, 180 and 219): notice and severance only for dismissal without cause; vacation and the Christmas bonus are paid in any termination. Results may vary with your contract, your average salary and the interpretation applied: compare them with the official calculator.',
+      textoCesantia:'Want to confirm your calculation?', navCes:'Severance',
+    });
+    Object.assign(T.en, { skinTitle:'Style', skinClasico:'Classic', skinCristal:'Glass', skinEsmeralda:'Emerald', skinIndigo:'Indigo', histLoad:'Load', histRename:'Rename', histDup:'Duplicate', histDel:'Delete', histDefaultName:d=>'Calculation ' + d, histCopyName:n=>n + ' (copy)', histLoaded:'Calculation loaded into the calculator.', histDuplicated:'Entry duplicated.', confirmDelHist:'Delete this history entry?', btnCopySummary:'Copy summary', sumTitle:'📊 Financial summary (FrancOS)', sumNet:'Net salary', sumExp:'Expenses', sumSav:'Savings', sumRest:'Remaining', sumCopied:'Summary copied to the clipboard.', expInfoTitle:'How expenses are counted', expInfoBody:'<ul><li>Everything you enter in each period\'s expenses is subtracted from your net salary.</li><li>Lines whose name includes the word <strong>“savings”</strong> are counted as savings: “Savings”, “Savings 2”, “Travel savings”…</li><li>You can add as many as you like; they are added together in the chart and in the history.</li><li>A line with any other name (for example, “School fund”) is counted as a regular expense.</li><li>The <strong>remaining</strong> amount is what is left after expenses and savings.</li></ul>', holNoData:y=>'We do not have the ' + y + ' holiday table on this page yet. See it in the official calendar with the “Open official calendar” button.', otherTitle:'Other pages you might like', otherSub:'More tools made by FrancOS.', cncName:'G-Code Simulator (2D CNC)', cncDesc:'Simulate and visualize your G-code in 2D: toolpaths, dimensions, machining times and step-by-step execution.', cncOpen:'Open simulator →', syncAuto:'Auto', syncBack:'Back to auto', syncTitle:'Use the main calculator value again', btnResetTools:'Reset tools', confirmResetTools:'Reset the fields of all tools? Your goals, debts and monthly history are kept.' });
     // ===== FERIADOS (fuente: Ministerio de Trabajo / Ley 139-97) =====
     // [fecha efectiva, clave, fecha original si fue trasladado]
     const HOL = {
@@ -1133,7 +1306,7 @@ Object.assign(T.es, { expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<
       salarioBruto:0, frecuencia:'quincenal', bonoDia:15, bonoMonto:0,
       useAfp:true, afpPct:2.87, useArs:true, arsPct:3.04, useIsr:true, isrYear:2026,
       periods:[], readonly:false, history:[],
-      tools:{ fechaIngreso:'', fechaSalida:'', vacFechaIngreso:'', vacFechaSalida:'', vacSalario:'', dsSalario:'', dsMeses:'12', tssSalario:'', tssFreq:'quincenal', exSalario:'', exH135:'', exH200:'', exNight:'', exHol:'', fxRate:'', fxRd:'', fxUsd:'', efMonths:'6', loanAmt:'', loanRate:'', loanMonths:'', debtBudget:'' },
+      tools:{ fechaIngreso:'', fechaSalida:'', vacFechaIngreso:'', vacFechaSalida:'', vacSalario:'', dsSalario:'', dsMeses:'12', tssSalario:'', tssFreq:'quincenal', exSalario:'', exH135:'', exH200:'', exNight:'', exHol:'', fxRate:'', fxRd:'', fxUsd:'', efMonths:'6', loanAmt:'', loanRate:'', loanMonths:'', debtBudget:'', distN:'50', distW:'30', distS:'20', liqSalario:'', liqIngreso:'', liqSalida:'', liqTipo:'', liqPrea:'', liqVac:'' },
       touched:{}, goals:[], debts:[], monthly:{},
       ui:{ tool:'tiempo', histYear:new Date().getFullYear(), histMonth:new Date().getMonth(), fxLast:'rd' }
     });
@@ -1438,23 +1611,132 @@ Object.assign(T.es, { expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<
     }
 
     // ============ HISTORIAL ============
+    function clonePeriods(periods) {
+      return JSON.parse(JSON.stringify(periods || [])).map(p => ({ expenses:(p.expenses || []).map(e => Object.assign({}, e, { id:uid() })) }));
+    }
     function saveSnapshot() {
       const r = calcAll();
-      state.history.unshift({ date:new Date().toISOString(), frecuencia:state.frecuencia, salarioBruto:state.salarioBruto, neto:r.neto, gastos:r.totalGastos, restante:r.restante });
+      const shortDate = new Date().toLocaleDateString(locale(), { day:'2-digit', month:'short', year:'numeric' });
+      state.history.unshift({
+        id:uid(), name:t('histDefaultName', shortDate), date:new Date().toISOString(),
+        frecuencia:state.frecuencia, salarioBruto:state.salarioBruto, neto:r.neto, gastos:r.totalGastos, restante:r.restante,
+        snapshot:{ salarioBruto:state.salarioBruto, frecuencia:state.frecuencia, bonoDia:state.bonoDia, bonoMonto:state.bonoMonto,
+          useAfp:state.useAfp, afpPct:state.afpPct, useArs:state.useArs, arsPct:state.arsPct, useIsr:state.useIsr, isrYear:state.isrYear,
+          periods:clonePeriods(state.periods) }
+      });
       if (state.history.length > 50) state.history.pop();
-      saveState(); renderHistory(); alert(t('snapshotSaved'));
+      saveState(); renderHistory(); toast(t('snapshotSaved'));
+    }
+    function loadHistoryItem(id) {
+      if (state.readonly) return;
+      const item = state.history.find(h => h.id === id);
+      if (!item || !item.snapshot) return;
+      const sn = item.snapshot;
+      ['salarioBruto','frecuencia','bonoDia','bonoMonto','useAfp','afpPct','useArs','arsPct','useIsr','isrYear'].forEach(k => { state[k] = sn[k]; });
+      state.periods = clonePeriods(sn.periods);
+      state.touched = {};
+      syncToolsFromMain(true);
+      pushStateToInputs(); renderExpenses(); updateAll(); recalcTools();
+      toast(t('histLoaded'));
+      window.scrollTo({ top:0, behavior:'smooth' });
+    }
+    function duplicateHistoryItem(id) {
+      const idx = state.history.findIndex(h => h.id === id); if (idx === -1) return;
+      const copy = JSON.parse(JSON.stringify(state.history[idx]));
+      copy.id = uid(); copy.date = new Date().toISOString(); copy.name = t('histCopyName', copy.name || '');
+      if (copy.snapshot) copy.snapshot.periods = clonePeriods(copy.snapshot.periods);
+      state.history.splice(idx + 1, 0, copy);
+      if (state.history.length > 50) state.history.pop();
+      saveState(); renderHistory(); toast(t('histDuplicated'));
+    }
+    function renameHistoryItem(id) {
+      const h = state.history.find(x => x.id === id); if (!h) return;
+      const holder = document.querySelector('[data-hist-title="' + id + '"]'); if (!holder) return;
+      const input = document.createElement('input');
+      input.type = 'text'; input.className = 'hist-title-input'; input.maxLength = 60; input.value = h.name || '';
+      holder.replaceWith(input); input.focus(); input.select();
+      let done = false;
+      const finish = ok => { if (done) return; done = true; if (ok && input.value.trim()) { h.name = input.value.trim(); saveState(); } renderHistory(); };
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') finish(true); else if (e.key === 'Escape') finish(false); });
+      input.addEventListener('blur', () => finish(true));
+    }
+    function deleteHistoryItem(id) {
+      if (!confirm(t('confirmDelHist'))) return;
+      state.history = state.history.filter(h => h.id !== id);
+      saveState(); renderHistory();
     }
     function renderHistory() {
       const cont = $('historyList');
       if (!state.history.length) { cont.innerHTML = '<div class="empty-state">' + t('histEmpty') + '</div>'; return; }
       cont.innerHTML = state.history.map(h => {
+        if (!h.id) h.id = uid();   // compatibilidad con registros antiguos
         const date = new Date(h.date).toLocaleString(locale(), { dateStyle:'short', timeStyle:'short' });
-        return '<div class="history-item"><div class="hist-meta"><strong>' + date + '</strong> · ' + freqLabel(h.frecuencia) + '</div><div class="hist-values">' +
-          '<span style="color:var(--accent)">' + fmt(h.neto) + '</span><span style="color:var(--danger)">-' + fmt(h.gastos) + '</span>' +
-          '<span style="color:' + (h.restante >= 0 ? 'var(--accent)' : 'var(--danger)') + '">= ' + fmt(h.restante) + '</span></div></div>';
+        const title = esc(h.name || date);
+        const canLoad = !!h.snapshot && !state.readonly;
+        return '<div class="history-item"><div class="hist-main">' +
+          '<div class="hist-title" data-hist-title="' + h.id + '">' + title + '</div>' +
+          '<div class="hist-meta">' + date + ' · ' + freqLabel(h.snapshot ? h.snapshot.frecuencia : h.frecuencia) + '</div></div>' +
+          '<div class="hist-values"><span style="color:var(--accent)">' + fmt(h.neto) + '</span><span style="color:var(--danger)">-' + fmt(h.gastos) + '</span>' +
+          '<span style="color:' + (h.restante >= 0 ? 'var(--accent)' : 'var(--danger)') + '">= ' + fmt(h.restante) + '</span></div>' +
+          '<div class="hist-actions">' +
+            (h.snapshot ? '<button type="button" class="hist-btn" ' + (canLoad ? '' : 'disabled ') + 'onclick="loadHistoryItem(\'' + h.id + '\')">' + ic('upload') + t('histLoad') + '</button>' : '') +
+            '<button type="button" class="hist-btn" onclick="renameHistoryItem(\'' + h.id + '\')">' + ic('edit') + t('histRename') + '</button>' +
+            '<button type="button" class="hist-btn" onclick="duplicateHistoryItem(\'' + h.id + '\')">' + ic('copy') + t('histDup') + '</button>' +
+            '<button type="button" class="hist-btn del" onclick="deleteHistoryItem(\'' + h.id + '\')">' + ic('trash') + t('histDel') + '</button>' +
+          '</div></div>';
       }).join('');
     }
     function clearHistory() { if (!confirm(t('confirmClearHistory'))) return; state.history = []; saveState(); renderHistory(); }
+
+    // ============ ESTILOS ============
+    const SKINS = ['clasico','cristal','esmeralda','indigo'];
+    function applySkin(sk, save) {
+      if (!SKINS.includes(sk)) sk = 'clasico';
+      if (sk === 'clasico') document.documentElement.removeAttribute('data-skin'); else document.documentElement.setAttribute('data-skin', sk);
+      document.querySelectorAll('.skin-opt').forEach(b => b.setAttribute('aria-checked', b.dataset.skin === sk ? 'true' : 'false'));
+      if (save) { try { localStorage.setItem('francos_skin', sk); } catch (e) {} }
+      try { renderChart(); } catch (e) {}
+    }
+    function initSkin() {
+      let sk = 'clasico'; try { sk = localStorage.getItem('francos_skin') || 'clasico'; } catch (e) {}
+      applySkin(sk, false);
+      const btn = $('btnSkin'), menu = $('skinMenu');
+      const setOpen = o => { menu.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+      btn.addEventListener('click', e => { e.stopPropagation(); setOpen(!menu.classList.contains('open')); });
+      menu.addEventListener('click', e => { const b = e.target.closest('.skin-opt'); if (!b) return; applySkin(b.dataset.skin, true); setOpen(false); });
+      document.addEventListener('click', e => { if (!$('skinWrap').contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    }
+
+    // ============ AVISOS Y RESUMEN ============
+    let toastTimer = null;
+    function toast(msg) {
+      const el = $('toast'); $('toastMsg').textContent = msg;
+      el.classList.add('show'); clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+    function copySummary() {
+      const r = calcAll();
+      const lines = [
+        t('sumTitle'),
+        t('sumNet') + ': ' + fmt(r.neto),
+        t('sumExp') + ': ' + fmt(r.gastosReales),
+        t('sumSav') + ': ' + fmt(r.ahorro),
+        t('sumRest') + ': ' + fmt(r.restante),
+        'AFP + ARS: ' + fmt(r.afp + r.ars) + ' | ISR: ' + fmt(r.isrPeriodo),
+        'FrancOS 2.1 · v' + VERSION
+      ];
+      const text = lines.join('\n');
+      const done = () => toast(t('sumCopied'));
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+      else fallbackCopy(text, done);
+    }
+    function fallbackCopy(text, done) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
 
     // ============ ACCIONES ============
     function onFrecuenciaChange(e) {
@@ -1476,6 +1758,7 @@ Object.assign(T.es, { expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<
     function applyReadonlyUI() {
       ['salarioBruto','frecuencia','bonoDia','bonoMonto','useAfp','afpPct','useArs','arsPct','useIsr','isrYear'].forEach(id => { $(id).disabled = state.readonly; });
       document.querySelectorAll('[data-edit]').forEach(b => { b.disabled = state.readonly; });
+      try { renderHistory(); } catch (e) {}
     }
     function updateReadonlyButton() {
       $('btnReadonly').innerHTML = ic(state.readonly ? 'lock' : 'unlock') + ' <span>' + t(state.readonly ? 'btnReadonlyOn' : 'btnReadonlyOff') + '</span>';
@@ -1512,7 +1795,7 @@ Object.assign(T.es, { expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<
       state.touched = {};
       syncToolsFromMain(true);
       pushStateToInputs(); renderExpenses(); updateAll(); recalcTools();
-      alert(t('exampleLoaded'));
+      toast(t('exampleLoaded'));
     }
     function clearAll() {
       if (!confirm(t('confirmClearAll'))) return;
@@ -1594,7 +1877,82 @@ Object.assign(T.es, { expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<
         '<tr><td>' + t('tssRowEmpSfs') + '</td><td class="num">' + fmtNum(empSfs * 12 / ppx) + '</td><td class="num">' + fmtNum(empSfs) + '</td><td class="num">' + fmtNum(empSfs * 12) + '</td></tr></tbody>';
       $('tssNote').textContent = t('tssNote', { afp:pct(ap), ars:pct(rp), capAfp:fmt(CAP.afp), capSfs:fmt(CAP.sfs) });
     }
-    function recalcTools() { [calcularTiempo, calcularVacaciones, calcularDobleSueldo, calcularTss, calcExtras, calcFx, calcEf, calcLoan, calcDebts, refreshGoalOutputs, updateFxStatus, renderSyncHints].forEach(fn => { try { fn(); } catch(e) { console.error(fn.name, e); } }); }
+    // ============ DISTRIBUCIÓN 50/30/20 ============
+    function distFromInputs() {
+      const g = id => Math.min(100, Math.max(0, Math.round(parseFloat($(id).value))));
+      let n = g('distN'), w = g('distW'), s = g('distS');
+      return [isNaN(n) ? 50 : n, isNaN(w) ? 30 : w, isNaN(s) ? 20 : s];
+    }
+    function onDist(changed) {
+      let [n, w, s] = distFromInputs();
+      if (changed === 'N') { const rem = 100 - n, r = (w + s) > 0 ? w / (w + s) : .6; w = Math.round(rem * r); s = rem - w; }
+      else if (changed === 'W') { const rem = 100 - w, r = (n + s) > 0 ? n / (n + s) : .7; n = Math.round(rem * r); s = rem - n; }
+      else if (changed === 'S') { const rem = 100 - s, r = (n + w) > 0 ? n / (n + w) : .62; n = Math.round(rem * r); w = rem - n; }
+      setDist(n, w, s);
+    }
+    function setDist(n, w, s) {
+      $('distN').value = n; $('distW').value = w; $('distS').value = s;
+      state.tools.distN = String(n); state.tools.distW = String(w); state.tools.distS = String(s);
+      saveState(); calcDist();
+    }
+    function calcDist() {
+      const [n, w, sv] = distFromInputs();
+      const base = calcAll(), net = base.neto, per = state.periods.length || 1;
+      setTxt('distPctN', n + '%'); setTxt('distPctW', w + '%'); setTxt('distPctS', sv + '%');
+      $('distBarN').style.width = n + '%'; $('distBarW').style.width = w + '%'; $('distBarS').style.width = sv + '%';
+      setTxt('distBase', net > 0 ? fmt(net) : '—');
+      const amt = p => net > 0 ? fmt(net * p / 100) : '—';
+      const pam = p => net > 0 ? fmt(net * p / 100 / per) : '—';
+      setTxt('distAmtN', amt(n)); setTxt('distAmtW', amt(w)); setTxt('distAmtS', amt(sv));
+      setTxt('distPerN', pam(n)); setTxt('distPerW', pam(w));
+      setTxt('distYearS', net > 0 ? fmt(net * sv / 100 * 12) : '—');
+      document.querySelectorAll('#distPerLbl, .distPerLbl2').forEach(el => { el.textContent = t('distPeriod'); });
+      if (net > 0) {
+        const gp = Math.round(base.gastosReales / net * 100), sp = Math.round(base.ahorro / net * 100);
+        setTxt('distReal', t('distRealVal', gp, sp));
+      } else setTxt('distReal', '—');
+    }
+
+    // ============ LIQUIDACIÓN LABORAL ============
+    function calcLiq() {
+      ['liqTiempo','liqDiario','liqPreaV','liqCesV','liqVacV','liqRegV','liqTotal'].forEach(id => setTxt(id, '—'));
+      const a = pd($('liqIngreso').value), b = pd($('liqSalida').value) || todayObj();
+      const sal = nn($('liqSalario').value);
+      if (!a) return;
+      if (dnum(b) < dnum(a)) { setTxt('liqTiempo', t('invalidDate')); return; }
+      const x = ymd(a, b), tm = x.months;
+      setTxt('liqTiempo', durText(x));
+      const tipo = $('liqTipo').value, prea = $('liqPrea').value === '1', took = $('liqVac').value === '1';
+      const daily = sal / WORKDAYS;
+      // Preaviso (Art. 76): solo desahucio y si no se dio a tiempo
+      let pD = 0;
+      if (tipo === '' && !prea) pD = tm >= 12 ? 28 : tm >= 6 ? 14 : tm >= 3 ? 7 : 0;
+      // Cesantía (Art. 80): solo desahucio
+      let cD = 0;
+      if (tipo === '') {
+        if (tm >= 3 && tm < 6) cD = 6;
+        else if (tm >= 6 && tm < 12) cD = 13;
+        else if (x.y >= 1) cD = x.y * (x.y >= 5 ? 23 : 21) + (x.m >= 6 ? 13 : x.m >= 3 ? 6 : 0);
+      }
+      // Vacaciones (Arts. 177 y 180): año completo pendiente + parte proporcional de la fracción
+      const k = x.y >= 1 ? x.m : (x.d > 0 ? x.m : x.m - 1);
+      const prop = k >= 5 ? Math.min(k, 11) + 1 : 0;
+      const full = x.y >= 1 && !took ? (x.y >= 5 ? 18 : 14) : 0;
+      const vD = full + (x.y >= 1 ? prop : prop);
+      // Regalía pascual (Art. 219): proporcional al tiempo trabajado en el año de salida
+      const jan1 = { y:b.y, m:1, d:1 };
+      const from = dnum(a) > dnum(jan1) ? a : jan1;
+      const regMonths = Math.min(12, Math.max(0, (dnum(b) - dnum(from) + 1) / 30.4375));
+      const regAmt = sal * regMonths / 12;
+      const show = (id, days, amt) => setTxt(id, days > 0 ? t('liqLine', days, fmt(amt)) : (id === 'liqPreaV' || id === 'liqCesV') && tipo !== '' ? t('liqNA') : t('liqNone'));
+      if (sal <= 0) { setTxt('liqPreaV', pD ? t('daysWord', pD) : t('liqNone')); setTxt('liqCesV', cD ? t('daysWord', cD) : (tipo !== '' ? t('liqNA') : t('liqNone'))); setTxt('liqVacV', vD ? t('daysWord', vD) : t('liqNone')); return; }
+      setTxt('liqDiario', fmt(daily));
+      show('liqPreaV', pD, pD * daily); show('liqCesV', cD, cD * daily); show('liqVacV', vD, vD * daily);
+      setTxt('liqRegV', t('liqMonths', regMonths.toFixed(1), fmt(regAmt)));
+      setTxt('liqTotal', fmt((pD + cD + vD) * daily + regAmt));
+    }
+
+    function recalcTools() { [calcularTiempo, calcularVacaciones, calcularDobleSueldo, calcularTss, calcExtras, calcFx, calcEf, calcLoan, calcDebts, calcDist, calcLiq, refreshGoalOutputs, updateFxStatus, renderSyncHints].forEach(fn => { try { fn(); } catch(e) { console.error(fn.name, e); } }); }
 
     // Sincronización: los campos de herramientas se autocompletan desde otros campos
     // mientras el usuario no los haya editado a mano.
@@ -1604,7 +1962,8 @@ Object.assign(T.es, { expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<
     const SYNC = {
       vacFechaIngreso: () => $('fechaIngreso').value,
       vacFechaSalida: () => $('fechaSalida').value,
-      vacSalario: monthlyStr, dsSalario: monthlyStr, exSalario: monthlyStr,
+      vacSalario: monthlyStr, dsSalario: monthlyStr, exSalario: monthlyStr, liqSalario: monthlyStr,
+      liqIngreso: () => $('fechaIngreso').value, liqSalida: () => $('fechaSalida').value,
       tssSalario: () => nn(state.salarioBruto) > 0 ? String(state.salarioBruto) : '',
       tssFreq: () => state.frecuencia
     };
@@ -1624,7 +1983,7 @@ Object.assign(T.es, { expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<
       });
     }
     function bindTools() {
-      const tools = ['fechaIngreso','fechaSalida','vacFechaIngreso','vacFechaSalida','vacSalario','dsSalario','dsMeses','tssSalario','tssFreq','exSalario','exH135','exH200','exNight','exHol','fxRate','efMonths','loanAmt','loanRate','loanMonths','debtBudget'];
+      const tools = ['fechaIngreso','fechaSalida','vacFechaIngreso','vacFechaSalida','vacSalario','dsSalario','dsMeses','tssSalario','tssFreq','exSalario','exH135','exH200','exNight','exHol','fxRate','efMonths','loanAmt','loanRate','loanMonths','debtBudget','liqSalario','liqIngreso','liqSalida','liqTipo','liqPrea','liqVac'];
       tools.forEach(id => {
         const el = $(id);
         const handler = () => {
@@ -1894,6 +2253,9 @@ Object.assign(T.es, { expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<
       $('btnResetTools').addEventListener('click', resetTools);
       $('tab-herramientas').addEventListener('click', e => { const b = e.target.closest('[data-resync]'); if (!b) return; const id = b.dataset.resync; state.touched[id] = false; $(id).value = SYNC[id](); state.tools[id] = $(id).value; saveState(); recalcTools(); });
       initToolSpy();
+      // Distribución 50/30/20
+      ['N','W','S'].forEach(k => $('dist' + k).addEventListener('input', () => onDist(k)));
+      document.querySelectorAll('[data-dist-preset]').forEach(b => b.addEventListener('click', () => { const [n, w, sv] = b.dataset.distPreset.split(',').map(Number); setDist(n, w, sv); }));
       // Conversor
       $('fxRd').addEventListener('input', () => { state.ui.fxLast = 'rd'; state.tools.fxRd = $('fxRd').value; if ($('fxRd').value === '') { $('fxUsd').value = ''; state.tools.fxUsd = ''; } saveState(); calcFx(); });
       $('fxUsd').addEventListener('input', () => { state.ui.fxLast = 'usd'; state.tools.fxUsd = $('fxUsd').value; if ($('fxUsd').value === '') { $('fxRd').value = ''; state.tools.fxRd = ''; } saveState(); calcFx(); });
@@ -1929,7 +2291,7 @@ Object.assign(T.es, { expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<
       $('btnSaveMonth').addEventListener('click', () => {
         const r = calcAll(), k = mkey(state.ui.histYear, state.ui.histMonth), rd = v => Math.round(v * 100) / 100;
         state.monthly[k] = { n:rd(r.neto), g:rd(r.gastosReales), a:rd(r.ahorro) };
-        saveState(); renderHistTable(); renderHistChart(); alert(t('monthSaved'));
+        saveState(); renderHistTable(); renderHistChart(); toast(t('monthSaved'));
       });
       $('histTable').addEventListener('input', e => {
         const k = e.target.dataset.m, f = e.target.dataset.f; if (!k) return;
@@ -2073,6 +2435,7 @@ Object.assign(T.es, { expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<
 
     // ============ INICIO ============
     function init() {
+      initSkin();
       const loaded = loadState();
       if (!loaded || !state.periods.length) state.periods = defaultPeriods(state.frecuencia);
       currentLang = T[state.lang] ? state.lang : 'es';
