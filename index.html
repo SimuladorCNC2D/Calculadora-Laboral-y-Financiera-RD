@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="pageTitle">Calculadora Laboral y Financiera RD v2.4.0 FrancOS 2.1</title>
+  <title id="pageTitle">Calculadora Laboral y Financiera RD v2.4.1 FrancOS 2.1</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230f766e%22/%3E%3Cstop offset=%221%22 stop-color=%22%232dd4bf%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22url%28%23g%29%22/%3E%3Crect x=%2215%22 y=%229%22 width=%2234%22 height=%2246%22 rx=%226%22 fill=%22%230f172a%22/%3E%3Crect x=%2220%22 y=%2214%22 width=%2224%22 height=%2212%22 rx=%223%22 fill=%22%235eead4%22/%3E%3Cg fill=%22%23e2e8f0%22%3E%3Ccircle cx=%2224%22 cy=%2235%22 r=%223%22/%3E%3Ccircle cx=%2232%22 cy=%2235%22 r=%223%22/%3E%3Ccircle cx=%2240%22 cy=%2235%22 r=%223%22/%3E%3Ccircle cx=%2224%22 cy=%2244%22 r=%223%22/%3E%3Ccircle cx=%2232%22 cy=%2244%22 r=%223%22/%3E%3C/g%3E%3Crect x=%2237%22 y=%2241%22 width=%226%22 height=%229%22 rx=%223%22 fill=%22%232dd4bf%22/%3E%3C/svg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Calculadora Laboral y Financiera RD">
   <meta property="og:locale" content="es_DO">
-  <meta property="og:title" content="Calculadora Laboral y Financiera RD v2.4.0">
+  <meta property="og:title" content="Calculadora Laboral y Financiera RD v2.4.1">
   <meta property="og:description" content="Sueldo neto (AFP/ARS/ISR), presupuesto, vacaciones, doble sueldo, horas extras, deudas y feriados de República Dominicana.">
   <meta property="og:url" content="https://simuladorcnc2d.github.io/Calculadora-Laboral-y-Financiera-RD/">
   <meta property="og:image" content="https://simuladorcnc2d.github.io/Calculadora-Laboral-y-Financiera-RD/preview.png">
@@ -24,7 +24,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Calculadora Laboral y Financiera RD con presupuesto, descuentos de ley y gráfico">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Calculadora Laboral y Financiera RD v2.4.0">
+  <meta name="twitter:title" content="Calculadora Laboral y Financiera RD v2.4.1">
   <meta name="twitter:description" content="Sueldo neto, presupuesto, vacaciones, doble sueldo, horas extras, deudas y feriados de República Dominicana.">
   <meta name="twitter:image" content="https://simuladorcnc2d.github.io/Calculadora-Laboral-y-Financiera-RD/preview.png">
   <script>try { var sk = localStorage.getItem("francos_skin"); if (sk && /^(cristal|esmeralda|indigo)$/.test(sk)) document.documentElement.setAttribute("data-skin", sk); } catch (e) {}</script>
@@ -42,6 +42,8 @@
       --color-gasto:#ef4444; --color-ahorro:#22c55e; --color-restante:#3b82f6; --color-deficit:#f59e0b;
       --theme-btn-bg:rgba(255,255,255,.85); --theme-btn-color:#1e2a3a; --theme-btn-border:#d0d7de;
     }
+    :root { color-scheme:light; }
+    [data-theme="dark"] { color-scheme:dark; }
     [data-theme="dark"] {
       --bg-body:#0f172a; --bg-panel:#1e293b; --bg-editor:#0f172a; --text-main:#f1f5f9; --text-muted:#94a3b8;
       --border-color:#334155; --shadow:rgba(0,0,0,.4); --accent:#2dd4bf; --accent-bright:#5eead4;
@@ -64,7 +66,14 @@
     [data-skin="indigo"][data-theme="dark"] { --accent:#a5b4fc; --accent-bright:#c7d2fe; --btn-primary-bg:#818cf8; --btn-primary-text:#0f172a; --btn-secondary-text:#a5b4fc; --btn-secondary-border:#818cf8; --tab-active-bg:#818cf8; --tab-active-text:#0f172a; --status-dot-color:#818cf8; }
     /* Cristal: paneles translúcidos con desenfoque, degradados y esquinas amplias */
     [data-skin="cristal"] { --bg-body:#e6f2f1; --bg-panel:rgba(255,255,255,.72); --bg-editor:rgba(255,255,255,.55); --border-color:rgba(15,118,110,.22); --shadow:rgba(15,118,110,.16); --footer-bg:rgba(255,255,255,.78); --input-bg:rgba(255,255,255,.92); --tab-bg:rgba(255,255,255,.62); }
-    [data-skin="cristal"][data-theme="dark"] { --bg-body:#0b1220; --bg-panel:rgba(30,41,59,.74); --bg-editor:rgba(15,23,42,.6); --border-color:rgba(45,212,191,.2); --shadow:rgba(0,0,0,.45); --footer-bg:rgba(15,23,42,.82); --input-bg:#0f172a; --tab-bg:rgba(30,41,59,.62); --btn-primary-bg:#0f766e; --btn-primary-text:#fff; --tab-active-bg:#0f766e; --tab-active-text:#fff; }
+    [data-skin="cristal"][data-theme="dark"] { --bg-body:#0f172a; --bg-panel:rgba(30,41,59,.75); --bg-editor:rgba(15,23,42,.6); --border-color:rgba(45,212,191,.15); --input-border:#334155; --shadow:rgba(0,0,0,.45); --footer-bg:rgba(15,23,42,.9); --input-bg:#0f172a; --tab-bg:rgba(30,41,59,.6); --tab-text:#cbd5e1; --text-main:#f8fafc; --text-muted:#94a3b8; --accent:#2dd4bf; --accent-bright:#5eead4; --btn-primary-bg:#0f766e; --btn-primary-text:#fff; --btn-secondary-text:#5eead4; --btn-secondary-border:#2dd4bf; --tab-active-bg:#0f766e; --tab-active-text:#fff; --status-dot-color:#2dd4bf; }
+    [data-skin="cristal"][data-theme="dark"] body { background:radial-gradient(900px 520px at 88% -6%, rgba(20,184,166,.10), transparent 62%), #0f172a; background-attachment:fixed; }
+    [data-skin="cristal"][data-theme="dark"] .tab-btn { border-color:#334155; }
+    [data-skin="cristal"][data-theme="dark"] .tab-btn.active { border-color:#2dd4bf; box-shadow:0 4px 14px rgba(15,118,110,.4); }
+    [data-skin="cristal"][data-theme="dark"] input:focus, [data-skin="cristal"][data-theme="dark"] select:focus { border-color:#14b8a6; box-shadow:0 0 0 3px rgba(20,184,166,.15); }
+    [data-skin="cristal"][data-theme="dark"] .chk input, [data-skin="cristal"][data-theme="dark"] input[type="range"] { accent-color:#14b8a6; }
+    [data-skin="cristal"][data-theme="dark"] #resultBox { background:linear-gradient(135deg, #0f766e, #115e59); border-color:rgba(45,212,191,.3); }
+    [data-skin="cristal"][data-theme="dark"] ::selection { background:#0d9488; color:#fff; }
     [data-skin="cristal"] body { background:radial-gradient(900px 520px at 88% -6%, rgba(20,184,166,.26), transparent 62%), radial-gradient(760px 520px at -6% 108%, rgba(14,165,233,.16), transparent 60%), var(--bg-body); background-attachment:fixed; }
     [data-skin="cristal"] .card, [data-skin="cristal"] .utility-bar, [data-skin="cristal"] .app-footer, [data-skin="cristal"] .tool-nav, [data-skin="cristal"] .modal-box, [data-skin="cristal"] .site-card { backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
     [data-skin="cristal"] .card { border-radius:16px; box-shadow:0 8px 30px var(--shadow); }
@@ -82,8 +91,12 @@
     .header-left { display:flex; align-items:center; gap:12px; }
     /* Selector de estilo */
     .skin-wrap { position:relative; }
-    .skin-btn { width:34px; height:30px; }
+    .icon-btn.skin-btn { width:34px; height:30px; border-radius:4px; background:var(--theme-btn-bg); color:var(--theme-btn-color); border-color:var(--theme-btn-border); box-shadow:0 2px 6px rgba(0,0,0,.08); backdrop-filter:blur(4px); transition:border-color .3s, background .3s, color .3s; }
     .icon-btn.skin-btn:hover, .icon-btn.skin-btn[aria-expanded="true"] { color:var(--accent); border-color:var(--accent); }
+    .header-right .theme-btn:hover { border-color:var(--accent); }
+    .header-right .lang-selector { background:var(--theme-btn-bg); border-color:var(--theme-btn-border); transition:border-color .3s; }
+    [data-skin="cristal"] .theme-btn, [data-skin="cristal"] .icon-btn.skin-btn, [data-skin="cristal"] .lang-selector { border-radius:10px; }
+    [data-skin="cristal"] .lang-selector button, [data-skin="cristal"] .lang-slider { border-radius:8px; }
     body .header-container { z-index:30; }
     .skin-menu { position:absolute; top:calc(100% + 8px); right:0; z-index:60; min-width:170px; background:var(--bg-panel); border:1px solid var(--border-color); border-radius:12px; padding:6px; box-shadow:0 12px 30px var(--shadow); backdrop-filter:blur(14px); display:none; flex-direction:column; gap:2px; }
     .skin-menu.open { display:flex; }
@@ -91,11 +104,7 @@
     .skin-opt { display:flex; align-items:center; gap:9px; background:transparent; border:none; color:var(--text-main); padding:7px 8px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; text-align:left; }
     .skin-opt:hover { background:color-mix(in srgb, var(--accent) 12%, transparent); }
     .skin-opt[aria-checked="true"] { color:var(--accent); background:color-mix(in srgb, var(--accent) 16%, transparent); }
-    .skin-sw { width:18px; height:18px; border-radius:50%; border:2px solid var(--border-color); flex-shrink:0; }
-    .skin-sw[data-sw="clasico"] { background:linear-gradient(135deg, #0f766e 50%, #14b8a6 50%); }
-    .skin-sw[data-sw="cristal"] { background:linear-gradient(135deg, #0f172a 40%, #2dd4bf 40%, #38bdf8); }
-    .skin-sw[data-sw="esmeralda"] { background:linear-gradient(135deg, #047857 50%, #34d399 50%); }
-    .skin-sw[data-sw="indigo"] { background:linear-gradient(135deg, #4f46e5 50%, #a5b4fc 50%); }
+    .skin-sw { width:20px; height:20px; flex:0 0 20px; display:block; color:var(--text-muted); }
     /* ===== CIELO / ESTRELLAS / DECORACIONES (calcado del simulador CNC) ===== */
     .sky-overlay { position:fixed; top:0; left:0; width:100%; height:55vh; pointer-events:none; z-index:0; opacity:0; transition:opacity 1.2s ease; will-change:opacity; }
     .sky-overlay.visible { opacity:1; }
@@ -168,6 +177,8 @@
     .form-group label, .form-group .lbl { font-size:12px; font-weight:600; color:var(--text-muted); }
     .form-group input, .form-group select, .inline-input { background:var(--input-bg); color:var(--text-main); border:1px solid var(--input-border); border-radius:5px; padding:8px 10px; font-size:13px; outline:none; transition:border-color .2s; width:100%; }
     .form-group input:focus, .form-group select:focus, .inline-input:focus { border-color:var(--accent); }
+    input[type="date"]::-webkit-calendar-picker-indicator { cursor:pointer; opacity:.85; }
+    input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity:1; }
     input:disabled, select:disabled { opacity:.55; cursor:not-allowed; }
     .deduct-grid { margin-top:12px; padding-top:12px; border-top:1px dashed var(--border-color); }
     .deduct-item { display:flex; flex-direction:column; gap:4px; }
@@ -509,10 +520,10 @@
         <button type="button" class="icon-btn skin-btn" id="btnSkin" aria-haspopup="menu" aria-expanded="false" aria-label="Estilo" title="Estilo"><svg class="ic"><use href="#ic-palette"/></svg></button>
         <div class="skin-menu" id="skinMenu" role="menu">
           <div class="skin-title" data-t="skinTitle">Estilo</div>
-          <button type="button" class="skin-opt" role="menuitemradio" data-skin="clasico"><span class="skin-sw" data-sw="clasico"></span><span data-t="skinClasico">Clásico</span></button>
-          <button type="button" class="skin-opt" role="menuitemradio" data-skin="cristal"><span class="skin-sw" data-sw="cristal"></span><span data-t="skinCristal">Cristal</span></button>
-          <button type="button" class="skin-opt" role="menuitemradio" data-skin="esmeralda"><span class="skin-sw" data-sw="esmeralda"></span><span data-t="skinEsmeralda">Esmeralda</span></button>
-          <button type="button" class="skin-opt" role="menuitemradio" data-skin="indigo"><span class="skin-sw" data-sw="indigo"></span><span data-t="skinIndigo">Índigo</span></button>
+          <button type="button" class="skin-opt" role="menuitemradio" data-skin="clasico"><svg class="skin-sw" viewBox="0 0 20 20" aria-hidden="true"><defs><clipPath id="swc-clasico"><circle cx="10" cy="10" r="9"/></clipPath></defs><circle cx="10" cy="10" r="9" fill="#0f766e"/><path d="M20 0V20H0Z" fill="#14b8a6" clip-path="url(#swc-clasico)"/><circle cx="10" cy="10" r="9.25" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/></svg><span data-t="skinClasico">Clásico</span></button>
+          <button type="button" class="skin-opt" role="menuitemradio" data-skin="cristal"><svg class="skin-sw" viewBox="0 0 20 20" aria-hidden="true"><defs><clipPath id="swc-cristal"><circle cx="10" cy="10" r="9"/></clipPath></defs><circle cx="10" cy="10" r="9" fill="#1e293b"/><path d="M20 0V20H0Z" fill="#2dd4bf" clip-path="url(#swc-cristal)"/><circle cx="10" cy="10" r="9.25" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/></svg><span data-t="skinCristal">Cristal</span></button>
+          <button type="button" class="skin-opt" role="menuitemradio" data-skin="esmeralda"><svg class="skin-sw" viewBox="0 0 20 20" aria-hidden="true"><defs><clipPath id="swc-esmeralda"><circle cx="10" cy="10" r="9"/></clipPath></defs><circle cx="10" cy="10" r="9" fill="#047857"/><path d="M20 0V20H0Z" fill="#34d399" clip-path="url(#swc-esmeralda)"/><circle cx="10" cy="10" r="9.25" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/></svg><span data-t="skinEsmeralda">Esmeralda</span></button>
+          <button type="button" class="skin-opt" role="menuitemradio" data-skin="indigo"><svg class="skin-sw" viewBox="0 0 20 20" aria-hidden="true"><defs><clipPath id="swc-indigo"><circle cx="10" cy="10" r="9"/></clipPath></defs><circle cx="10" cy="10" r="9" fill="#4f46e5"/><path d="M20 0V20H0Z" fill="#a5b4fc" clip-path="url(#swc-indigo)"/><circle cx="10" cy="10" r="9.25" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/></svg><span data-t="skinIndigo">Índigo</span></button>
         </div>
       </div>
       <div class="lang-selector" id="langSelector" data-lang="es">
@@ -968,6 +979,7 @@
     </section>
   </main>
 
+
   <section class="other-sites" id="otherSites">
     <h2 data-t="otherTitle">Otras páginas que te podrían interesar</h2>
     <p data-t="otherSub">Más herramientas hechas por FrancOS.</p>
@@ -981,11 +993,21 @@
         <em data-t="cncOpen">Abrir simulador →</em>
       </div>
     </a>
+    <a class="site-card" href="https://simuladorcnc2d.github.io/FrancOS-Backup/" target="_blank" rel="noopener">
+      <div class="site-thumb">
+        <img src="https://simuladorcnc2d.github.io/FrancOS-Backup/preview.png" alt="" loading="lazy" width="1200" height="630" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'<svg class=&quot;ic&quot;><use href=&quot;#ic-save&quot;/></svg>'}))">
+      </div>
+      <div class="site-info">
+        <strong data-t="bkName">FrancOS Backup</strong>
+        <span data-t="bkDesc">Respaldo automático de tu USB, tarjeta, teléfono, cámara y carpetas. Gratis y de código abierto.</span>
+        <em data-t="bkOpen">Abrir página →</em>
+      </div>
+    </a>
   </section>
 
   <footer class="app-footer">
     <div class="footer-left">
-      <button type="button" class="version" id="versionTag" onclick="abrirModal('changes')" title="Novedades">v2.4.0</button>
+      <button type="button" class="version" id="versionTag" onclick="abrirModal('changes')" title="Novedades">v2.4.1</button>
       <span class="status-indicator"><span class="status-dot"></span><span id="statusText" data-t="statusText">Sistemas estables</span></span>
       <span>|</span>
       <a onclick="abrirModal('terms')" data-t="footerTerms">Términos</a>
@@ -1016,7 +1038,7 @@
     // ===================================================================
     //  CALCULADORA LABORAL Y FINANCIERA RD — FrancOS 2.1
     // ===================================================================
-    const VERSION = '2.4.0';
+    const VERSION = '2.4.1';
     const STORAGE_KEY = 'francos_calc_rd_v5';
     const $ = id => document.getElementById(id);
 
@@ -1259,7 +1281,7 @@ Object.assign(T.es, {
       notaLiq:'Cálculo referencial con el Código de Trabajo (Arts. 76, 80, 177, 180 y 219): preaviso y cesantía solo en desahucio; vacaciones y regalía se pagan en cualquier terminación. Los resultados pueden variar según tu contrato, el promedio de tu salario y la interpretación aplicada: compáralos con la calculadora oficial.',
       textoCesantia:'¿Quieres confirmar tu cálculo?', navCes:'Liquidación',
     });
-    Object.assign(T.es, { skinTitle:'Estilo', skinClasico:'Clásico', skinCristal:'Cristal', skinEsmeralda:'Esmeralda', skinIndigo:'Índigo', histLoad:'Cargar', histRename:'Renombrar', histDup:'Duplicar', histDel:'Eliminar', histDefaultName:d=>'Cálculo ' + d, histCopyName:n=>n + ' (copia)', histLoaded:'Cálculo cargado en la calculadora.', histDuplicated:'Registro duplicado.', confirmDelHist:'¿Eliminar este registro del historial?', btnCopySummary:'Copiar resumen', sumTitle:'📊 Resumen financiero (FrancOS)', sumNet:'Sueldo neto', sumExp:'Gastos', sumSav:'Ahorro', sumRest:'Restante', sumCopied:'Resumen copiado al portapapeles.', expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<ul><li>Todo lo que anotas en los gastos de cada período se resta de tu sueldo neto.</li><li>Los renglones cuyo nombre incluye la palabra <strong>«ahorro»</strong> se cuentan como ahorro: «Ahorro», «Ahorro 2», «Ahorro viaje»…</li><li>Puedes añadir todos los que quieras; se suman juntos en el gráfico y en el historial.</li><li>Un renglón con otro nombre (por ejemplo, «Fondo escolar») se cuenta como gasto normal.</li><li>El <strong>restante</strong> es lo que queda después de gastos y ahorro.</li></ul>', holNoData:y=>'Aún no tenemos la tabla de feriados de ' + y + ' en esta página. Consúltala en el calendario oficial con el botón «Abrir calendario oficial».', otherTitle:'Otras páginas que te podrían interesar', otherSub:'Más herramientas hechas por FrancOS.', cncName:'Simulador de Código G (CNC 2D)', cncDesc:'Simula y visualiza tu código G en 2D: trayectorias, cotas, tiempos de mecanizado y ejecución paso a paso.', cncOpen:'Abrir simulador →', syncAuto:'Auto', syncBack:'Volver a auto', syncTitle:'Usar de nuevo el valor de la calculadora principal', btnResetTools:'Restablecer herramientas', confirmResetTools:'¿Restablecer los campos de todas las herramientas? Tus metas, deudas e historial mensual no se borran.' });
+    Object.assign(T.es, { bkName:'FrancOS Backup', bkDesc:'Respaldo automático de tu USB, tarjeta, teléfono, cámara y carpetas. Gratis y de código abierto.', bkOpen:'Abrir página →', skinTitle:'Estilo', skinClasico:'Clásico', skinCristal:'Cristal', skinEsmeralda:'Esmeralda', skinIndigo:'Índigo', histLoad:'Cargar', histRename:'Renombrar', histDup:'Duplicar', histDel:'Eliminar', histDefaultName:d=>'Cálculo ' + d, histCopyName:n=>n + ' (copia)', histLoaded:'Cálculo cargado en la calculadora.', histDuplicated:'Registro duplicado.', confirmDelHist:'¿Eliminar este registro del historial?', btnCopySummary:'Copiar resumen', sumTitle:'📊 Resumen financiero (FrancOS)', sumNet:'Sueldo neto', sumExp:'Gastos', sumSav:'Ahorro', sumRest:'Restante', sumCopied:'Resumen copiado al portapapeles.', expInfoTitle:'Cómo se cuentan los gastos', expInfoBody:'<ul><li>Todo lo que anotas en los gastos de cada período se resta de tu sueldo neto.</li><li>Los renglones cuyo nombre incluye la palabra <strong>«ahorro»</strong> se cuentan como ahorro: «Ahorro», «Ahorro 2», «Ahorro viaje»…</li><li>Puedes añadir todos los que quieras; se suman juntos en el gráfico y en el historial.</li><li>Un renglón con otro nombre (por ejemplo, «Fondo escolar») se cuenta como gasto normal.</li><li>El <strong>restante</strong> es lo que queda después de gastos y ahorro.</li></ul>', holNoData:y=>'Aún no tenemos la tabla de feriados de ' + y + ' en esta página. Consúltala en el calendario oficial con el botón «Abrir calendario oficial».', otherTitle:'Otras páginas que te podrían interesar', otherSub:'Más herramientas hechas por FrancOS.', cncName:'Simulador de Código G (CNC 2D)', cncDesc:'Simula y visualiza tu código G en 2D: trayectorias, cotas, tiempos de mecanizado y ejecución paso a paso.', cncOpen:'Abrir simulador →', syncAuto:'Auto', syncBack:'Volver a auto', syncTitle:'Usar de nuevo el valor de la calculadora principal', btnResetTools:'Restablecer herramientas', confirmResetTools:'¿Restablecer los campos de todas las herramientas? Tus metas, deudas e historial mensual no se borran.' });
     Object.assign(T.en, {
       navDist:'50/30/20 split', titleDist:'50 / 30 / 20 Split', distIntro:'Split your net salary into needs, wants and savings. Move one slider and the others adjust to always add up to 100%.', distAggressive:'Aggressive saving', distBase:'Monthly net salary', distNeeds:'Needs', distWants:'Wants', distSavings:'Savings & investing', distMonth:'Monthly', distPeriod:'Per period', distYear:'1-year projection',
       distNeedsHint:'Housing, groceries, electricity, water, internet and transport.', distWantsHint:'Going out, restaurants, subscriptions and personal shopping.', distSavingsHint:'Emergency fund, financial certificates and goals.',
@@ -1270,7 +1292,7 @@ Object.assign(T.es, {
       notaLiq:'Reference calculation based on the Labor Code (Arts. 76, 80, 177, 180 and 219): notice and severance only for dismissal without cause; vacation and the Christmas bonus are paid in any termination. Results may vary with your contract, your average salary and the interpretation applied: compare them with the official calculator.',
       textoCesantia:'Want to confirm your calculation?', navCes:'Severance',
     });
-    Object.assign(T.en, { skinTitle:'Style', skinClasico:'Classic', skinCristal:'Glass', skinEsmeralda:'Emerald', skinIndigo:'Indigo', histLoad:'Load', histRename:'Rename', histDup:'Duplicate', histDel:'Delete', histDefaultName:d=>'Calculation ' + d, histCopyName:n=>n + ' (copy)', histLoaded:'Calculation loaded into the calculator.', histDuplicated:'Entry duplicated.', confirmDelHist:'Delete this history entry?', btnCopySummary:'Copy summary', sumTitle:'📊 Financial summary (FrancOS)', sumNet:'Net salary', sumExp:'Expenses', sumSav:'Savings', sumRest:'Remaining', sumCopied:'Summary copied to the clipboard.', expInfoTitle:'How expenses are counted', expInfoBody:'<ul><li>Everything you enter in each period\'s expenses is subtracted from your net salary.</li><li>Lines whose name includes the word <strong>“savings”</strong> are counted as savings: “Savings”, “Savings 2”, “Travel savings”…</li><li>You can add as many as you like; they are added together in the chart and in the history.</li><li>A line with any other name (for example, “School fund”) is counted as a regular expense.</li><li>The <strong>remaining</strong> amount is what is left after expenses and savings.</li></ul>', holNoData:y=>'We do not have the ' + y + ' holiday table on this page yet. See it in the official calendar with the “Open official calendar” button.', otherTitle:'Other pages you might like', otherSub:'More tools made by FrancOS.', cncName:'G-Code Simulator (2D CNC)', cncDesc:'Simulate and visualize your G-code in 2D: toolpaths, dimensions, machining times and step-by-step execution.', cncOpen:'Open simulator →', syncAuto:'Auto', syncBack:'Back to auto', syncTitle:'Use the main calculator value again', btnResetTools:'Reset tools', confirmResetTools:'Reset the fields of all tools? Your goals, debts and monthly history are kept.' });
+    Object.assign(T.en, { bkName:'FrancOS Backup', bkDesc:'Automatic backup for your USB drive, card, phone, camera and folders. Free and open source.', bkOpen:'Open page →', skinTitle:'Style', skinClasico:'Classic', skinCristal:'Glass', skinEsmeralda:'Emerald', skinIndigo:'Indigo', histLoad:'Load', histRename:'Rename', histDup:'Duplicate', histDel:'Delete', histDefaultName:d=>'Calculation ' + d, histCopyName:n=>n + ' (copy)', histLoaded:'Calculation loaded into the calculator.', histDuplicated:'Entry duplicated.', confirmDelHist:'Delete this history entry?', btnCopySummary:'Copy summary', sumTitle:'📊 Financial summary (FrancOS)', sumNet:'Net salary', sumExp:'Expenses', sumSav:'Savings', sumRest:'Remaining', sumCopied:'Summary copied to the clipboard.', expInfoTitle:'How expenses are counted', expInfoBody:'<ul><li>Everything you enter in each period\'s expenses is subtracted from your net salary.</li><li>Lines whose name includes the word <strong>“savings”</strong> are counted as savings: “Savings”, “Savings 2”, “Travel savings”…</li><li>You can add as many as you like; they are added together in the chart and in the history.</li><li>A line with any other name (for example, “School fund”) is counted as a regular expense.</li><li>The <strong>remaining</strong> amount is what is left after expenses and savings.</li></ul>', holNoData:y=>'We do not have the ' + y + ' holiday table on this page yet. See it in the official calendar with the “Open official calendar” button.', otherTitle:'Other pages you might like', otherSub:'More tools made by FrancOS.', cncName:'G-Code Simulator (2D CNC)', cncDesc:'Simulate and visualize your G-code in 2D: toolpaths, dimensions, machining times and step-by-step execution.', cncOpen:'Open simulator →', syncAuto:'Auto', syncBack:'Back to auto', syncTitle:'Use the main calculator value again', btnResetTools:'Reset tools', confirmResetTools:'Reset the fields of all tools? Your goals, debts and monthly history are kept.' });
     // ===== FERIADOS (fuente: Ministerio de Trabajo / Ley 139-97) =====
     // [fecha efectiva, clave, fecha original si fue trasladado]
     const HOL = {
