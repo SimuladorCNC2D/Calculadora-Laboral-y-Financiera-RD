@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="pageTitle">Calculadora Laboral y Financiera RD v2.4.1 FrancOS 2.1</title>
+  <title id="pageTitle">Calculadora Laboral y Financiera RD v2.4.2 FrancOS 2.1</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230f766e%22/%3E%3Cstop offset=%221%22 stop-color=%22%232dd4bf%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22url%28%23g%29%22/%3E%3Crect x=%2215%22 y=%229%22 width=%2234%22 height=%2246%22 rx=%226%22 fill=%22%230f172a%22/%3E%3Crect x=%2220%22 y=%2214%22 width=%2224%22 height=%2212%22 rx=%223%22 fill=%22%235eead4%22/%3E%3Cg fill=%22%23e2e8f0%22%3E%3Ccircle cx=%2224%22 cy=%2235%22 r=%223%22/%3E%3Ccircle cx=%2232%22 cy=%2235%22 r=%223%22/%3E%3Ccircle cx=%2240%22 cy=%2235%22 r=%223%22/%3E%3Ccircle cx=%2224%22 cy=%2244%22 r=%223%22/%3E%3Ccircle cx=%2232%22 cy=%2244%22 r=%223%22/%3E%3C/g%3E%3Crect x=%2237%22 y=%2241%22 width=%226%22 height=%229%22 rx=%223%22 fill=%22%232dd4bf%22/%3E%3C/svg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Calculadora Laboral y Financiera RD">
   <meta property="og:locale" content="es_DO">
-  <meta property="og:title" content="Calculadora Laboral y Financiera RD v2.4.1">
+  <meta property="og:title" content="Calculadora Laboral y Financiera RD v2.4.2">
   <meta property="og:description" content="Sueldo neto (AFP/ARS/ISR), presupuesto, vacaciones, doble sueldo, horas extras, deudas y feriados de República Dominicana.">
   <meta property="og:url" content="https://simuladorcnc2d.github.io/Calculadora-Laboral-y-Financiera-RD/">
   <meta property="og:image" content="https://simuladorcnc2d.github.io/Calculadora-Laboral-y-Financiera-RD/preview.png">
@@ -24,7 +24,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Calculadora Laboral y Financiera RD con presupuesto, descuentos de ley y gráfico">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Calculadora Laboral y Financiera RD v2.4.1">
+  <meta name="twitter:title" content="Calculadora Laboral y Financiera RD v2.4.2">
   <meta name="twitter:description" content="Sueldo neto, presupuesto, vacaciones, doble sueldo, horas extras, deudas y feriados de República Dominicana.">
   <meta name="twitter:image" content="https://simuladorcnc2d.github.io/Calculadora-Laboral-y-Financiera-RD/preview.png">
   <script>try { var sk = localStorage.getItem("francos_skin"); if (sk && /^(cristal|esmeralda|indigo)$/.test(sk)) document.documentElement.setAttribute("data-skin", sk); } catch (e) {}</script>
@@ -93,10 +93,9 @@
     .skin-wrap { position:relative; }
     .icon-btn.skin-btn { width:34px; height:30px; border-radius:4px; background:var(--theme-btn-bg); color:var(--theme-btn-color); border-color:var(--theme-btn-border); box-shadow:0 2px 6px rgba(0,0,0,.08); backdrop-filter:blur(4px); transition:border-color .3s, background .3s, color .3s; }
     .icon-btn.skin-btn:hover, .icon-btn.skin-btn[aria-expanded="true"] { color:var(--accent); border-color:var(--accent); }
-    .header-right .theme-btn:hover { border-color:var(--accent); }
     .header-right .lang-selector { background:var(--theme-btn-bg); border-color:var(--theme-btn-border); transition:border-color .3s; }
-    [data-skin="cristal"] .theme-btn, [data-skin="cristal"] .icon-btn.skin-btn, [data-skin="cristal"] .lang-selector { border-radius:10px; }
-    [data-skin="cristal"] .lang-selector button, [data-skin="cristal"] .lang-slider { border-radius:8px; }
+    [data-skin="cristal"] .theme-seg, [data-skin="cristal"] .icon-btn.skin-btn, [data-skin="cristal"] .lang-selector { border-radius:10px; }
+    [data-skin="cristal"] .lang-selector button, [data-skin="cristal"] .lang-slider, [data-skin="cristal"] .theme-seg button, [data-skin="cristal"] .theme-seg .ts-slider { border-radius:8px; }
     body .header-container { z-index:30; }
     .skin-menu { position:absolute; top:calc(100% + 8px); right:0; z-index:60; min-width:170px; background:var(--bg-panel); border:1px solid var(--border-color); border-radius:12px; padding:6px; box-shadow:0 12px 30px var(--shadow); backdrop-filter:blur(14px); display:none; flex-direction:column; gap:2px; }
     .skin-menu.open { display:flex; }
@@ -104,6 +103,14 @@
     .skin-opt { display:flex; align-items:center; gap:9px; background:transparent; border:none; color:var(--text-main); padding:7px 8px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; text-align:left; }
     .skin-opt:hover { background:color-mix(in srgb, var(--accent) 12%, transparent); }
     .skin-opt[aria-checked="true"] { color:var(--accent); background:color-mix(in srgb, var(--accent) 16%, transparent); }
+    .theme-seg { position:relative; display:inline-flex; align-items:center; background:var(--theme-btn-bg); border:1px solid var(--theme-btn-border); border-radius:4px; padding:2px; height:30px; box-shadow:0 2px 6px rgba(0,0,0,.08); backdrop-filter:blur(4px); transition:border-color .3s, background .3s; }
+    .theme-seg:hover { border-color:var(--accent); background:rgba(255,255,255,.2); }
+    .theme-seg button { position:relative; z-index:1; width:34px; height:24px; padding:0; display:grid; place-items:center; background:transparent; border:none; border-radius:3px; color:var(--text-muted); cursor:pointer; transition:color .3s; }
+    .theme-seg button[aria-pressed="true"] { color:var(--btn-primary-text); }
+    .theme-seg button svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .theme-seg .ts-slider { position:absolute; top:2px; left:2px; width:34px; height:24px; background:var(--accent); border-radius:3px; z-index:0; transform:translateX(34px); transition:transform .35s cubic-bezier(.34,1.2,.64,1), background .3s; }
+    .theme-seg[data-pref="light"] .ts-slider { transform:translateX(0); }
+    .theme-seg[data-pref="dark"] .ts-slider { transform:translateX(68px); }
     .skin-sw { width:20px; height:20px; flex:0 0 20px; display:block; color:var(--text-muted); }
     /* ===== CIELO / ESTRELLAS / DECORACIONES (calcado del simulador CNC) ===== */
     .sky-overlay { position:fixed; top:0; left:0; width:100%; height:55vh; pointer-events:none; z-index:0; opacity:0; transition:opacity 1.2s ease; will-change:opacity; }
@@ -125,27 +132,6 @@
     .header-left .sub-label { color:var(--text-muted); font-size:13px; margin:0; }
     .header-right { display:flex; align-items:center; gap:6px; margin-bottom:2px; }
 
-    /* ===== BOTÓN DE TEMA (idéntico al simulador CNC) ===== */
-    .theme-btn {
-      background:var(--theme-btn-bg); color:var(--theme-btn-color); border:1px solid var(--theme-btn-border);
-      padding:6px 12px; font-size:12px; border-radius:4px; backdrop-filter:blur(4px);
-      box-shadow:0 2px 6px rgba(0,0,0,.08); cursor:pointer;
-      transition:background .3s, border-color .3s, color .3s, box-shadow .3s;
-      font-weight:500; white-space:nowrap; display:flex; align-items:center; gap:4px;
-      overflow:hidden; position:relative; height:30px; line-height:1;
-    }
-    .theme-btn:hover { background:rgba(255,255,255,.2); box-shadow:0 2px 8px rgba(0,0,0,.15); }
-    .theme-text-wrapper { position:relative; display:inline-block; width:80px; height:1.2em; overflow:hidden; vertical-align:middle; }
-    .theme-text-wrapper span {
-      position:absolute; top:0; left:0; width:100%; height:100%; display:flex; align-items:center;
-      transition:transform .4s cubic-bezier(.34,1.2,.64,1), opacity .4s ease; white-space:nowrap;
-    }
-    .theme-text-wrapper .theme-option { transform:translateY(0); opacity:1; }
-    .theme-text-wrapper .theme-option.hidden { transform:translateY(-120%); opacity:0; pointer-events:none; }
-    .theme-text-wrapper .theme-option.next { transform:translateY(120%); opacity:0; }
-    .theme-text-wrapper .theme-option.next.show { transform:translateY(0); opacity:1; }
-    .theme-icon { font-size:1.1rem; margin-right:2px; transition:transform .4s ease; }
-    .theme-btn.night .theme-icon { transform:rotate(10deg); }
 
     /* ===== SELECTOR DE IDIOMA (con deslizador animado) ===== */
     .lang-selector { position:relative; display:inline-flex; background:var(--bg-panel); border:1px solid var(--border-color); border-radius:4px; padding:2px; height:30px; align-items:center; }
@@ -439,7 +425,7 @@
       .grid-2, .grid-3, .grid-4 { grid-template-columns:1fr; }
       .header-container { flex-direction:column; align-items:flex-start; }
       .header-right { width:100%; justify-content:flex-start; flex-wrap:wrap; }
-      .theme-btn { order:-1; }
+      .theme-seg { order:-1; }
       .app-footer { flex-direction:column; align-items:stretch; }
       .footer-left, .footer-right { justify-content:center; }
       .bar-row { grid-template-columns:1fr; } .bar-meta { grid-column:1; margin-top:0; }
@@ -450,8 +436,6 @@
       .tab-btn { font-size:11px; padding:6px 10px; }
       .card { padding:12px; }
       .expense-grid { grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); }
-      .theme-btn { font-size:10px; padding:4px 8px; height:26px; }
-      .theme-text-wrapper { width:60px; }
       .deco-icon { font-size:1.8rem; }
     }
     @media print {
@@ -459,6 +443,7 @@
       .tab-content { display:flex !important; }
     }
   </style>
+<link rel="manifest" href="manifest.json">
 </head>
 <body>
   <!-- Iconos propios (SVG, trazo) -->
@@ -510,13 +495,12 @@
     <div class="header-right">
       <span class="deco-icon sun" id="decoSun" aria-hidden="true">☀️</span>
       <span class="deco-icon moon" id="decoMoon" aria-hidden="true">🌙</span>
-      <button class="theme-btn" id="btnTheme" aria-label="Cambiar entre modo día y noche">
-        <span class="theme-icon" id="themeIcon">🌙</span>
-        <span class="theme-text-wrapper" id="themeTextWrapper">
-          <span class="theme-option" id="themeTextDay">Modo Día</span>
-          <span class="theme-option hidden" id="themeTextNight">Modo Noche</span>
-        </span>
-      </button>
+      <div class="theme-seg" id="themeSeg" role="group" aria-label="Tema" data-pref="auto">
+        <span class="ts-slider"></span>
+        <button type="button" data-pref="light" aria-pressed="false" title="Día" aria-label="Día"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" data-pref="auto" aria-pressed="false" title="Automático" aria-label="Automático"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+        <button type="button" data-pref="dark" aria-pressed="false" title="Noche" aria-label="Noche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
       <div class="skin-wrap" id="skinWrap">
         <button type="button" class="icon-btn skin-btn" id="btnSkin" aria-haspopup="menu" aria-expanded="false" aria-label="Estilo" title="Estilo"><svg class="ic"><use href="#ic-palette"/></svg></button>
         <div class="skin-menu" id="skinMenu" role="menu">
@@ -1008,7 +992,7 @@
 
   <footer class="app-footer">
     <div class="footer-left">
-      <button type="button" class="version" id="versionTag" onclick="abrirModal('changes')" title="Novedades">v2.4.1</button>
+      <button type="button" class="version" id="versionTag" onclick="abrirModal('changes')" title="Novedades">v2.4.2</button>
       <span class="status-indicator"><span class="status-dot"></span><span id="statusText" data-t="statusText">Sistemas estables</span></span>
       <span>|</span>
       <a onclick="abrirModal('terms')" data-t="footerTerms">Términos</a>
@@ -1039,7 +1023,7 @@
     // ===================================================================
     //  CALCULADORA LABORAL Y FINANCIERA RD — FrancOS 2.1
     // ===================================================================
-    const VERSION = '2.4.1';
+    const VERSION = '2.4.2';
     const STORAGE_KEY = 'francos_calc_rd_v5';
     const $ = id => document.getElementById(id);
 
@@ -1049,7 +1033,7 @@
       es: {
         title:'Calculadora Laboral y Financiera', titleAccent:'RD',
         subLabel:'Sueldo neto, presupuesto y herramientas laborales.',
-        themeDay:'Modo Día', themeNight:'Modo Noche',
+        themeDay:'Modo Día', themeNight:'Modo Noche', themeAuto:'Automático', themeMenuTitle:'Tema', themeOptDay:'Día', themeOptNight:'Noche', themeOptAuto:'Automático', themeDescDay:'Siempre claro', themeDescNight:'Siempre oscuro', themeDescAuto:'Sigue a tu dispositivo',
         tabSueldo:'Sueldo y Presupuesto', tabHerramientas:'Herramientas Laborales', tabFeriados:'Feriados y Enlaces',
         titleSueldo:'1. Configuración del Sueldo',
         labelSalario:'Salario bruto por período (RD$)', labelFrecuencia:'Frecuencia',
@@ -1124,12 +1108,12 @@
         modalAboutTitle:'Acerca de',
         modalAbout:(v)=>'<p><strong>Calculadora Laboral y Financiera RD</strong> — v' + v + '</p><p>Herramienta para estimar sueldo neto, presupuesto por período, vacaciones, regalía pascual y tiempo laborado en República Dominicana.</p><p>Desarrollado por <strong>FrancOS</strong> — Mecatrónico. Apasionado por la electrónica, la programación y el control numérico.</p><div class="github-profile">' + GH_SVG + '<a href="https://github.com/SimuladorCNC2D" target="_blank" rel="noopener">github.com/SimuladorCNC2D</a></div><p style="margin-top:10px;">💡 <a href="mailto:francos.dev@outlook.com">Contactar por correo</a> para reportar bugs o sugerencias.</p>',
         changelogTitle:'Novedades',
-        changelog:[["Sueldo y presupuesto", ["Todos los períodos a la vista, con un gráfico interactivo que muestra en qué se va tu dinero.", "Elige pago mensual, quincenal o semanal, y carga un ejemplo adaptado a cada uno.", "Descuentos de ley (AFP, ARS e ISR) que puedes activar o ajustar a tu caso.", "Historial completo: guarda cada cálculo y cárgalo de nuevo, duplícalo, renómbralo o elimínalo.", "Botón «Copiar resumen» para compartir tu resultado."]], ["Nuevas herramientas", ["Horas extras y recargos.", "Conversor RD$ ↔ USD con la tasa del día.", "Metas de ahorro con barra de progreso.", "Deudas y préstamos: compara estrategias para salir de ellas más rápido.", "Historial mensual con gráfico anual.", "Calculadora de AFP y ARS.", "Distribución 50/30/20 con controles ajustables y proyección de ahorro.", "Liquidación laboral: preaviso, cesantía, vacaciones y regalía en una sola pantalla."]], ["Herramientas laborales", ["Todas en una sola pantalla, con accesos directos para ir a la que necesites.", "Se completan solas con tu salario y tus fechas, y puedes restablecerlas cuando quieras."]], ["Feriados", ["Calendario de 2025, 2026 y 2027, que abre en el año en curso.", "Acceso directo al calendario oficial del Ministerio de Trabajo del año que consultas."]], ["Experiencia", ["Diseño más claro y moderno, con estilos a elegir: Clásico, Cristal, Esmeralda e Índigo.", "Avisos discretos en lugar de ventanas emergentes.", "Modo día/noche y cambio de idioma español/inglés al instante.", "Modo lectura para consultar tus datos sin modificarlos.", "Mejoras de estabilidad y precisión en los cálculos."]], ["Más", ["Nueva sección con otras páginas que te podrían interesar."]]],
+        changelog:[["Sueldo y presupuesto", ["Todos los períodos a la vista, con un gráfico interactivo que muestra en qué se va tu dinero.", "Elige pago mensual, quincenal o semanal, y carga un ejemplo adaptado a cada uno.", "Descuentos de ley (AFP, ARS e ISR) que puedes activar o ajustar a tu caso.", "Historial completo: guarda cada cálculo y cárgalo de nuevo, duplícalo, renómbralo o elimínalo.", "Botón «Copiar resumen» para compartir tu resultado."]], ["Nuevas herramientas", ["Horas extras y recargos.", "Conversor RD$ ↔ USD con la tasa del día.", "Metas de ahorro con barra de progreso.", "Deudas y préstamos: compara estrategias para salir de ellas más rápido.", "Historial mensual con gráfico anual.", "Calculadora de AFP y ARS.", "Distribución 50/30/20 con controles ajustables y proyección de ahorro.", "Liquidación laboral: preaviso, cesantía, vacaciones y regalía en una sola pantalla."]], ["Herramientas laborales", ["Todas en una sola pantalla, con accesos directos para ir a la que necesites.", "Se completan solas con tu salario y tus fechas, y puedes restablecerlas cuando quieras."]], ["Feriados", ["Calendario de 2025, 2026 y 2027, que abre en el año en curso.", "Acceso directo al calendario oficial del Ministerio de Trabajo del año que consultas."]], ["Experiencia", ["Diseño más claro y moderno, con estilos a elegir: Clásico, Cristal, Esmeralda e Índigo.", "Avisos discretos en lugar de ventanas emergentes.", "Tema día, noche o automático (sigue el modo claro u oscuro de tu dispositivo) y cambio de idioma español/inglés al instante.", "Modo lectura para consultar tus datos sin modificarlos.", "Mejoras de estabilidad y precisión en los cálculos."]], ["Más", ["Nueva sección con otras páginas que te podrían interesar."]]],
               },
       en: {
         title:'Labor & Financial Calculator', titleAccent:'DR',
         subLabel:'Net salary, budget and labor tools.',
-        themeDay:'Day Mode', themeNight:'Night Mode',
+        themeDay:'Day Mode', themeNight:'Night Mode', themeAuto:'Automatic', themeMenuTitle:'Theme', themeOptDay:'Day', themeOptNight:'Night', themeOptAuto:'Automatic', themeDescDay:'Always light', themeDescNight:'Always dark', themeDescAuto:'Follows your device',
         tabSueldo:'Salary & Budget', tabHerramientas:'Labor Tools', tabFeriados:'Holidays & Links',
         titleSueldo:'1. Salary Setup',
         labelSalario:'Gross salary per period (RD$)', labelFrecuencia:'Frequency',
@@ -1204,7 +1188,7 @@
         modalAboutTitle:'About',
         modalAbout:(v)=>'<p><strong>Labor &amp; Financial Calculator DR</strong> — v' + v + '</p><p>Tool to estimate net salary, per-period budget, vacation, Christmas bonus and time worked in the Dominican Republic.</p><p>Developed by <strong>FrancOS</strong> — Mechatronics. Passionate about electronics, programming and numerical control.</p><div class="github-profile">' + GH_SVG + '<a href="https://github.com/SimuladorCNC2D" target="_blank" rel="noopener">github.com/SimuladorCNC2D</a></div><p style="margin-top:10px;">💡 <a href="mailto:francos.dev@outlook.com">Contact by email</a> to report bugs or suggestions.</p>',
         changelogTitle:'What\'s new',
-        changelog:[["Salary and budget", ["All periods at a glance, with an interactive chart showing where your money goes.", "Choose monthly, fortnightly or weekly pay, and load an example tailored to each.", "Statutory deductions (AFP, ARS and ISR) you can turn on or adjust to your case.", "Full history: save each calculation and load it again, duplicate it, rename it or delete it.", "“Copy summary” button to share your result."]], ["New tools", ["Overtime and surcharges.", "RD$ ↔ USD converter with today's rate.", "Savings goals with a progress bar.", "Debts and loans: compare strategies to become debt-free faster.", "Monthly history with a yearly chart.", "AFP and ARS calculator.", "50/30/20 split with adjustable sliders and a savings projection.", "Severance and final pay: notice, severance, vacation and Christmas bonus on a single screen."]], ["Labor tools", ["All on a single screen, with shortcuts to jump to the one you need.", "They fill in automatically from your salary and dates, and you can reset them whenever you like."]], ["Holidays", ["Calendar for 2025, 2026 and 2027, opening on the current year.", "Direct access to the Ministry of Labor's official calendar for the year you are viewing."]], ["Experience", ["A clearer, more modern design, with styles to choose from: Classic, Glass, Emerald and Indigo.", "Discreet notices instead of pop-up windows.", "Day/night mode and instant Spanish/English switching.", "Read-only mode to view your data without changing it.", "Stability and calculation accuracy improvements."]], ["More", ["New section with other pages you might like."]]]
+        changelog:[["Salary and budget", ["All periods at a glance, with an interactive chart showing where your money goes.", "Choose monthly, fortnightly or weekly pay, and load an example tailored to each.", "Statutory deductions (AFP, ARS and ISR) you can turn on or adjust to your case.", "Full history: save each calculation and load it again, duplicate it, rename it or delete it.", "“Copy summary” button to share your result."]], ["New tools", ["Overtime and surcharges.", "RD$ ↔ USD converter with today's rate.", "Savings goals with a progress bar.", "Debts and loans: compare strategies to become debt-free faster.", "Monthly history with a yearly chart.", "AFP and ARS calculator.", "50/30/20 split with adjustable sliders and a savings projection.", "Severance and final pay: notice, severance, vacation and Christmas bonus on a single screen."]], ["Labor tools", ["All on a single screen, with shortcuts to jump to the one you need.", "They fill in automatically from your salary and dates, and you can reset them whenever you like."]], ["Holidays", ["Calendar for 2025, 2026 and 2027, opening on the current year.", "Direct access to the Ministry of Labor's official calendar for the year you are viewing."]], ["Experience", ["A clearer, more modern design, with styles to choose from: Classic, Glass, Emerald and Indigo.", "Discreet notices instead of pop-up windows.", "Day, night or automatic theme (follows your device's light or dark mode) and instant Spanish/English switching.", "Read-only mode to view your data without changing it.", "Stability and calculation accuracy improvements."]], ["More", ["New section with other pages you might like."]]]
               }
     };
 
@@ -2360,7 +2344,10 @@ Object.assign(T.es, {
     }
 
     // ============ TEMA (calcado del simulador CNC) ============
-    const btnTheme = $('btnTheme'), themeIcon = $('themeIcon'), themeTextDay = $('themeTextDay'), themeTextNight = $('themeTextNight');
+    const themeSeg = $('themeSeg');
+    const mqOscuro = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function prefTema() { return (state.theme === 'light' || state.theme === 'auto') ? state.theme : 'dark'; }
+    function esNocheActual() { const p = prefTema(); return p === 'auto' ? !!(mqOscuro && mqOscuro.matches) : p === 'dark'; }
     const decoSun = $('decoSun'), decoMoon = $('decoMoon'), starsContainer = $('starsContainer'), skyOverlay = $('skyOverlay');
 
     (function crearEstrellas() {
@@ -2397,22 +2384,30 @@ Object.assign(T.es, {
       }, 2500);
     }
     function actualizarBotonTema() {
-      const esNoche = document.body.classList.contains('night');
-      themeTextDay.textContent = t('themeDay'); themeTextNight.textContent = t('themeNight');
-      themeIcon.textContent = esNoche ? '🌙' : '☀️';
-      themeTextDay.classList.toggle('hidden', esNoche);
-      themeTextNight.classList.toggle('hidden', !esNoche);
-      btnTheme.classList.toggle('night', esNoche);
+      const esNoche = document.body.classList.contains('night'), pref = prefTema();
+      themeSeg.setAttribute('data-pref', pref);
+      const nombres = { light:t('themeOptDay'), auto:t('themeOptAuto'), dark:t('themeOptNight') };
+      themeSeg.querySelectorAll('button').forEach(b => {
+        b.setAttribute('aria-pressed', b.dataset.pref === pref ? 'true' : 'false');
+        b.title = nombres[b.dataset.pref]; b.setAttribute('aria-label', nombres[b.dataset.pref]);
+      });
+      themeSeg.setAttribute('aria-label', t('themeMenuTitle'));
     }
-    function actualizarTema(esNoche, animar) {
+    function actualizarTema(pref, animar) {
+      if (pref === true) pref = 'dark'; else if (pref === false) pref = 'light';
+      state.theme = (pref === 'light' || pref === 'auto') ? pref : 'dark';
+      const esNoche = esNocheActual();
       document.documentElement.setAttribute('data-theme', esNoche ? 'dark' : '');
       document.body.classList.toggle('night', esNoche);
-      state.theme = esNoche ? 'dark' : 'light';
       actualizarBotonTema();
       if (animar) mostrarDecoracion(esNoche);
+      try { renderChart(); } catch (e) {}
       saveState();
     }
-    btnTheme.addEventListener('click', e => { e.stopPropagation(); actualizarTema(!document.body.classList.contains('night'), true); });
+    (function initTemaSeg() {
+      themeSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.pref === prefTema()) return; actualizarTema(b.dataset.pref, true); });
+      if (mqOscuro) { const onChange = () => { if (prefTema() === 'auto') actualizarTema('auto', true); }; if (mqOscuro.addEventListener) mqOscuro.addEventListener('change', onChange); else if (mqOscuro.addListener) mqOscuro.addListener(onChange); }
+    })();
 
     // ============ IDIOMA ============
     function updateLangSelector() {
@@ -2502,8 +2497,8 @@ Object.assign(T.es, {
       $('yearSwitch').addEventListener('click', e => { const b = e.target.closest('[data-year]'); if (b) { holYear = +b.dataset.year; holPicked = true; renderHolidays(); } });
       initChartHover();
 
-      // Tema: por defecto noche (igual que el simulador CNC)
-      actualizarTema(state.theme !== 'light', true);
+      // Tema: por defecto noche (igual que el simulador CNC); admite «auto» (sigue al dispositivo)
+      actualizarTema(prefTema(), true);
       setLanguage(currentLang, true);
       // Los campos de fecha se rellenan después de pushStateToInputs; recalcular una vez más por seguridad
       recalcTools();
@@ -2511,5 +2506,8 @@ Object.assign(T.es, {
     }
     init();
   </script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+</script>
 </body>
 </html>
